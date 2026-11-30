@@ -166,9 +166,9 @@ def monitor(cx, cy, u, v, base_h, w=0.20, panel=DARK, chart=True):
 
 def chair(cx, cy, u, v, col=TERRA, col_r=TERRA_R, col_l=TERRA_L, h=16):
     out = [sh(cx, cy, u + 0.02, v + 0.03, 20, 10, "0.10")]
-    out.append(box(cx, cy, u - 0.055, v - 0.055, 0.11, 0.11, h, col, col_r, col_l))
+    out.append(box(cx, cy, u - 0.062, v - 0.062, 0.124, 0.124, h, col, col_r, col_l))
     # 등받이 (앞쪽이 아니라 뒤쪽 = u,v 작은 쪽)
-    out.append(box(cx, cy, u - 0.055, v - 0.085, 0.11, 0.03, h + 14, col, col_r, col_l))
+    out.append(box(cx, cy, u - 0.062, v - 0.092, 0.124, 0.028, h + 8, col, col_r, col_l))
     return "".join(out)
 
 def shelf(cx, cy, u, v, du=0.14, dv=0.34, h=58, vertical=True):
@@ -238,7 +238,7 @@ def room_walls(cx, cy, H, top, right, left):
 # ── 방별 구성 ────────────────────────────────────────────────────────
 def room_ceo(cx, cy):
     H = 74
-    base, (top, right, bot, left) = room_open(cx, cy, "#F1E2C7")
+    base, (top, right, bot, left) = room_open(cx, cy, "#F3DDC0")
     s = [base, room_walls(cx, cy, H, top, right, left)]
     s.append(rug(cx, cy, -0.02, 0.12, 74, 38, "#F4E4D2"))
 
@@ -301,7 +301,7 @@ def room_ai(cx, cy):
 
 def room_finance(cx, cy):
     H = 64
-    base, (top, right, bot, left) = room_open(cx, cy, "#EEE3CD")
+    base, (top, right, bot, left) = room_open(cx, cy, "#E7EADB")
     s = [base, room_walls(cx, cy, H, top, right, left)]
     s.append(rug(cx, cy, 0.0, 0.14, 70, 36, "#E6EBE0"))
     # 책상
@@ -333,7 +333,7 @@ def room_finance(cx, cy):
 
 def room_pantry(cx, cy):
     H = 64
-    base, (top, right, bot, left) = room_open(cx, cy, "#F2E5CE")
+    base, (top, right, bot, left) = room_open(cx, cy, "#F7E1C6")
     s = [base, room_walls(cx, cy, H, top, right, left)]
     s.append(rug(cx, cy, 0.0, 0.16, 72, 36, "#F4E3D6"))
     # 카운터 (왼쪽 벽)
@@ -365,7 +365,7 @@ def room_pantry(cx, cy):
 
 def room_studio(cx, cy):
     H = 64
-    base, (top, right, bot, left) = room_open(cx, cy, "#F0E6D8")
+    base, (top, right, bot, left) = room_open(cx, cy, "#EDE5F0")
     s = [base, room_walls(cx, cy, H, top, right, left)]
     s.append(rug(cx, cy, 0.0, 0.16, 70, 35, "#EAE3EA"))
     # 이젤 + 촬영 화면
@@ -403,7 +403,7 @@ def room_studio(cx, cy):
 
 def room_sales(cx, cy):
     H = 64
-    base, (top, right, bot, left) = room_open(cx, cy, "#F1E3CA")
+    base, (top, right, bot, left) = room_open(cx, cy, "#F3DBC4")
     s = [base, room_walls(cx, cy, H, top, right, left)]
     s.append(rug(cx, cy, 0.0, 0.16, 72, 36, "#F0DFCE"))
     # 상담 테이블
