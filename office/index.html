@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>정무경의 가상 사무실</title>
+<meta name="description" content="정무경보험대리점 · 5 ROOMS + AI — 오늘의 사무실을 한 장으로 보는 가상 사무실 대시보드" />
+<meta name="theme-color" content="#F6F3EB" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="가상 사무실" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" href="./icons/icon-192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="./icons/icon-192.png" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="app-head">
+    <div class="head-left">
+      <span class="mark" aria-hidden="true">🏢</span>
+      <div class="titles">
+        <h1>정무경의 가상 사무실</h1>
+        <p>사무실 지도 · 방을 눌러 들어가세요</p>
+      </div>
+    </div>
+    <div class="head-right">
+      <span id="today" class="today">11월 30일 (월)</span>
+      <span id="now" class="now">10:24</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="map-card" aria-labelledby="map-title">
+      <div class="map-head">
+        <span id="map-title" class="map-title">정무경보험대리점 · 5 ROOMS + AI</span>
+        <button type="button" class="ghost-btn" id="btn-backup">💾 백업</button>
+      </div>
+
+      <div class="stage" id="stage">
+        <img class="map-img" src="./office.svg" alt="정무경의 가상 사무실 아이소메트릭 지도 — 대표실, AI 사단, 회계실, 탕비실, 홍보실, 상담실" />
+        <!-- 핀은 app.js 가 data.json 의 좌표로 그립니다 -->
+      </div>
+
+      <p class="hint">핀을 누르면 방 화면이 열립니다 · 메모와 체크는 이 브라우저에만 저장됩니다</p>
+      <p class="addr">정무경보험대리점 · 서울 강서구 마곡동로 55 마커스빌딩 4층</p>
+      <p class="fine">가상 사무실 지도 · 표시된 현황은 <span id="snap">11/30 10:24</span> 기준이며, 저장한 내용은 이 기기에만 남습니다.</p>
+    </section>
+
+    <section class="quick" aria-label="방 바로가기">
+      <div class="quick-head">
+        <span>오늘의 방</span>
+        <span class="quick-sub" id="quick-sub">6개 방 · 눌러서 들어가기</span>
+      </div>
+      <div class="quick-row" id="quick-row"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="핵심 방 이동">
+    <button type="button" class="tab" data-room="ceo"><span class="e">🏛️</span><span class="l">대표실</span></button>
+    <button type="button" class="tab" data-room="sales"><span class="e">🛡️</span><span class="l">상담실</span></button>
+    <button type="button" class="tab" data-room="finance"><span class="e">💰</span><span class="l">회계실</span></button>
+    <button type="button" class="tab" data-room="studio"><span class="e">🎬</span><span class="l">홍보실</span></button>
+    <button type="button" class="tab" data-room="pantry"><span class="e">☕</span><span class="l">탕비실</span></button>
+  </nav>
+</div>
+
+<!-- 방 상세 -->
+<div class="overlay" id="room-overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="room-name" id="room-sheet">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div class="sheet-id">
+        <span class="sheet-emoji" id="room-emoji">🏛️</span>
+        <div>
+          <h2 id="room-name">대표실</h2>
+          <p id="room-en">CEO OFFICE</p>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" id="room-close" aria-label="닫기">✕</button>
+    </div>
+
+    <div class="sheet-body" id="room-body">
+      <div class="badge-row" id="room-badges"></div>
+      <p class="room-summary" id="room-summary"></p>
+
+      <h3 class="sec-title">현황</h3>
+      <ul class="item-list" id="room-items"></ul>
+
+      <h3 class="sec-title">할 일 체크리스트 <span class="sec-sub" id="todo-count"></span></h3>
+      <ul class="todo-list" id="room-todos"></ul>
+      <form class="todo-add" id="todo-form">
+        <input type="text" id="todo-input" placeholder="할 일을 적고 Enter" autocomplete="off" maxlength="120" />
+        <button type="submit" class="add-btn" aria-label="추가">＋</button>
+      </form>
+
+      <h3 class="sec-title">빠른 메모</h3>
+      <textarea id="room-memo" class="memo" rows="4" placeholder="이 방에서 기억할 것을 적어 두세요. 이 기기에만 저장됩니다."></textarea>
+      <p class="save-note" id="save-note">이 브라우저에 자동 저장됩니다</p>
+    </div>
+  </div>
+</div>
+
+<!-- 백업 -->
+<div class="overlay" id="backup-overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="backup-title">
+    <div class="modal-head">
+      <h2 id="backup-title">💾 백업</h2>
+      <button type="button" class="icon-btn" id="backup-close" aria-label="닫기">✕</button>
+    </div>
+    <p class="modal-desc">메모와 체크리스트는 이 브라우저에만 저장됩니다. 파일로 내려받아 두면 휴대폰을 바꾸거나 다른 브라우저에서도 그대로 이어서 쓸 수 있습니다.</p>
+    <div class="modal-stat" id="backup-stat">저장된 메모 0개 · 체크 항목 0개</div>
+    <div class="modal-actions">
+      <button type="button" class="primary-btn" id="btn-export">JSON 내보내기</button>
+      <button type="button" class="ghost-btn wide" id="btn-import">불러오기</button>
+    </div>
+    <input type="file" id="file-input" accept="application/json,.json" hidden />
+    <p class="modal-note" id="backup-msg"></p>
+  </div>
+</div>
+
+<script src="./data-fallback.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

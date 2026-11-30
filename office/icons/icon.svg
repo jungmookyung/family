@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFCF4"/><stop offset="1" stop-color="#F3E7D2"/>
+    </linearGradient>
+    <linearGradient id="tb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E7CC"/><stop offset="1" stop-color="#EBD7B6"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="14" y="14" width="484" height="484" rx="100" fill="none" stroke="#E9DCC3" stroke-width="4" opacity="0.7"/>
+
+  <!-- 그림자 -->
+  <ellipse cx="256" cy="352" rx="150" ry="52" fill="#B79C77" opacity="0.16"/>
+
+  <!-- 아래층 바닥 -->
+  <polygon points="256,246 386,311 256,376 126,311" fill="#F7EAD3"/>
+  <polygon points="126,311 256,376 256,400 126,335" fill="#DBC6A5"/>
+  <polygon points="386,311 256,376 256,400 386,335" fill="#CBB592"/>
+
+  <!-- 벽 -->
+  <polygon points="256,180 386,245 386,311 256,246" fill="#FBF4E6"/>
+  <polygon points="256,180 126,245 126,311 256,246" fill="#F2E6D2"/>
+  <!-- 창 -->
+  <polygon points="272,236 350,275 350,303 272,264" fill="#CFE0E6"/>
+  <polygon points="162,275 240,236 240,264 162,303" fill="#BFD6DE"/>
+
+  <!-- 지붕 -->
+  <polygon points="256,120 386,185 256,250 126,185" fill="url(#tb)"/>
+  <polygon points="256,120 386,185 386,199 256,264" fill="#D9BE97"/>
+  <polygon points="256,120 126,185 126,199 256,264" fill="#E7CFAC"/>
+
+  <!-- 문 -->
+  <polygon points="236,330 276,310 276,352 236,372" fill="#C9785B"/>
+  <polygon points="244,334 250,331 250,352 244,355" fill="#E7A68A"/>
+
+  <!-- 핀 -->
+  <g transform="translate(350,150)">
+    <path d="M0 0 C 26 0 40 18 40 36 C 40 62 8 92 0 100 C -8 92 -40 62 -40 36 C -40 18 -26 0 0 0 Z" fill="#C9785B"/>
+    <circle cx="0" cy="36" r="15" fill="#FFF7EC"/>
+  </g>
+  <g transform="translate(158,120)">
+    <circle cx="0" cy="0" r="20" fill="#8FA98A"/>
+    <circle cx="0" cy="0" r="9" fill="#FFF7EC"/>
+  </g>
+</svg>
