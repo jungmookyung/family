@@ -482,7 +482,7 @@ def build():
     body = "".join(p)
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" role="img" '
             'aria-label="정무경의 가상 사무실 아이소메트릭 지도">'
-            '<g transform="translate(%.1f,%.1f) scale(%.2f)">%s</g></svg>'
+            '<g filter="url(#scene)" transform="translate(%.1f,%.1f) scale(%.2f)">%s</g></svg>'
             % (W, Hc, W, Hc, TX, TY, S, body))
 
 if __name__ == "__main__":
