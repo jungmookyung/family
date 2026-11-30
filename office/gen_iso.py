@@ -20,11 +20,11 @@ TX = -248.0
 TY = -90.0
 
 # ── 팔레트 ───────────────────────────────────────────────────────────
-OUT = "#D3BB97"
-OUT_W = 2.4
+OUT = "#C6A87C"
+OUT_W = 2.6
 
-WALL = "#FAF3E5"
-WALL_R = "#F0E4CE"
+WALL = "#FBF4E6"
+WALL_R = "#F2E3C9"
 WALL_TOP = "#DFCBAA"
 WALL_BASE = "#E9DCC3"
 
@@ -451,6 +451,7 @@ def build():
     W, Hc = 1000, 720
     p = []
     p.append('<defs>'
+             '<filter id="scene" x="-20%" y="-20%" width="150%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#8A7355" flood-opacity="0.18"/></filter>'
              '<filter id="softblur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.4"/></filter>'
              '<filter id="bigblur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="11"/></filter>'
              '<radialGradient id="bg" cx="50%" cy="40%" r="64%">'
