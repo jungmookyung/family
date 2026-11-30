@@ -1,5 +1,5 @@
 /* 정무경의 가상 사무실 — 오프라인 껍데기 캐시 */
-var CACHE = "mk-office-v1";
+var CACHE = "mk-office-v2";
 var ASSETS = [
   "./",
   "./index.html",
@@ -37,31 +37,18 @@ self.addEventListener("fetch", function (e) {
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  // 문서는 네트워크 우선(새 배포 반영), 실패하면 캐시
-  if (req.mode === "navigate" || (req.headers.get("accept") || "").indexOf("text/html") > -1) {
-    e.respondWith(
-      fetch(req).then(function (res) {
+  // 항상 네트워크 우선(새 배포가 바로 반영), 실패하면 캐시
+  e.respondWith(
+    fetch(req).then(function (res) {
+      if (res && res.status === 200) {
         var copy = res.clone();
         caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        return res;
-      }).catch(function () {
-        return caches.match(req).then(function (r) { return r || caches.match("./index.html"); });
-      })
-    );
-    return;
-  }
-
-  // 나머지는 캐시 우선
-  e.respondWith(
-    caches.match(req).then(function (hit) {
-      if (hit) return hit;
-      return fetch(req).then(function (res) {
-        if (res && res.status === 200) {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        }
-        return res;
-      }).catch(function () { return hit; });
+      }
+      return res;
+    }).catch(function () {
+      return caches.match(req).then(function (hit) {
+        return hit || (req.mode === "navigate" ? caches.match("./index.html") : undefined);
+      });
     })
   );
 });

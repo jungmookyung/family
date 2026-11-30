@@ -13,7 +13,7 @@ window.OFFICE_DATA = {
       "en": "CEO OFFICE",
       "pin": {
         "x": 44.1,
-        "y": 39.9
+        "y": 38.4
       },
       "badges": [
         "오늘 일정 2건",
@@ -65,7 +65,7 @@ window.OFFICE_DATA = {
       "en": "AI DIVISION",
       "pin": {
         "x": 79.1,
-        "y": 27.4
+        "y": 28.7
       },
       "badges": [
         "스케줄 가동 중",
@@ -102,7 +102,7 @@ window.OFFICE_DATA = {
       "en": "FINANCE",
       "pin": {
         "x": 23.9,
-        "y": 53.1
+        "y": 53.6
       },
       "badges": [
         "환급 754만원 대기",
@@ -149,7 +149,7 @@ window.OFFICE_DATA = {
       "en": "STUDIO",
       "pin": {
         "x": 64.2,
-        "y": 53.1
+        "y": 53.6
       },
       "badges": [
         "리틀리 스토어",
@@ -188,7 +188,7 @@ window.OFFICE_DATA = {
       "en": "OUR LOUNGE",
       "pin": {
         "x": 44.1,
-        "y": 67.9
+        "y": 68.8
       },
       "badges": [
         "우리집 라운지",
@@ -232,7 +232,7 @@ window.OFFICE_DATA = {
       "en": "CONSULTING",
       "pin": {
         "x": 64.2,
-        "y": 81.9
+        "y": 82.8
       },
       "badges": [
         "삼성화재 강서지점",
