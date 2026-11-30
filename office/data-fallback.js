@@ -12,8 +12,8 @@ window.OFFICE_DATA = {
       "name": "대표실",
       "en": "CEO OFFICE",
       "pin": {
-        "x": 49.0,
-        "y": 33.6
+        "x": 44.1,
+        "y": 39.9
       },
       "badges": [
         "오늘 일정 2건",
@@ -64,8 +64,8 @@ window.OFFICE_DATA = {
       "name": "AI 사단",
       "en": "AI DIVISION",
       "pin": {
-        "x": 73.2,
-        "y": 26.6
+        "x": 79.1,
+        "y": 27.4
       },
       "badges": [
         "스케줄 가동 중",
@@ -101,8 +101,8 @@ window.OFFICE_DATA = {
       "name": "회계실",
       "en": "FINANCE",
       "pin": {
-        "x": 34.6,
-        "y": 44.6
+        "x": 23.9,
+        "y": 53.1
       },
       "badges": [
         "환급 754만원 대기",
@@ -148,8 +148,8 @@ window.OFFICE_DATA = {
       "name": "홍보실",
       "en": "STUDIO",
       "pin": {
-        "x": 63.6,
-        "y": 43.4
+        "x": 64.2,
+        "y": 53.1
       },
       "badges": [
         "리틀리 스토어",
@@ -187,8 +187,8 @@ window.OFFICE_DATA = {
       "name": "탕비실",
       "en": "OUR LOUNGE",
       "pin": {
-        "x": 49.0,
-        "y": 57.4
+        "x": 44.1,
+        "y": 67.9
       },
       "badges": [
         "우리집 라운지",
@@ -231,8 +231,8 @@ window.OFFICE_DATA = {
       "name": "상담실",
       "en": "CONSULTING",
       "pin": {
-        "x": 63.6,
-        "y": 66.4
+        "x": 64.2,
+        "y": 81.9
       },
       "badges": [
         "삼성화재 강서지점",

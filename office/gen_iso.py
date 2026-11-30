@@ -15,11 +15,11 @@ B = 66.0
 CREAM = "#F6F3EB"
 WALL = "#FBF6EC"
 WALL_L = "#F1E7D5"
-WALL_TOP = "#E7DAC3"
-FLOOR = "#EFE2CB"
-FLOOR_L = "#E6D5B9"
-SLAB = "#DCCAB0"
-SLAB_D = "#CDB998"
+WALL_TOP = "#D9C6A6"
+FLOOR = "#EBD9B9"
+FLOOR_L = "#E1CBA6"
+SLAB = "#D3BC96"
+SLAB_D = "#BFA679"
 
 WOOD_T = "#E2C39B"
 WOOD_R = "#CBA87C"
@@ -141,6 +141,13 @@ def room_open(cx, cy, H, floor=FLOOR, wall=WALL, wall_r=WALL_L, inset=9.0, slab=
     out.append(poly([left, bot, (bot[0], bot[1] + slab), (left[0], left[1] + slab)], SLAB))
     out.append(poly([bot, right, (right[0], right[1] + slab), (bot[0], bot[1] + slab)], SLAB_D))
     out.append(poly([top, right, bot, left], floor))
+    # 벽 밑 그늘 (깊이감)
+    for a, b in ((top, right), (top, left)):
+        mx, my = (a[0] + b[0]) / 2.0, (a[1] + b[1]) / 2.0
+        vx, vy = cx - mx, cy - my
+        L = (vx * vx + vy * vy) ** 0.5 or 1.0
+        ox, oy = vx / L * 18, vy / L * 18
+        out.append(poly([a, b, (b[0] + ox, b[1] + oy), (a[0] + ox, a[1] + oy)], "#C9AF86", "0.20"))
     return "|".join(out), (top, right, bot, left)
 
 def room_walls(cx, cy, H, top, right, left, wall=WALL, wall_r=WALL_L):
@@ -451,6 +458,29 @@ def room_sales(cx, cy):
     return "".join(s)
 
 
+S = 1.40          # 장면 확대 배율 (방을 화면 가득 채움)
+TX = -248.0
+TY = -88.0
+
+ANCHORS = [
+    ("ceo", 492, 258, 10),
+    ("ai", 742, 246, -42),
+    ("finance", 348, 330, 6),
+    ("studio", 636, 330, 6),
+    ("pantry", 492, 402, 10),
+    ("sales", 636, 474, 10),
+]
+
+
+def pin_positions():
+    out = {}
+    for rid, cx, cy, dy in ANCHORS:
+        x = TX + S * cx
+        y = TY + S * (cy + dy)
+        out[rid] = {"x": round(x / 10.0, 1), "y": round(y / 7.2, 1)}
+    return out
+
+
 def build():
     W, Hc = 1000, 720
     parts = []
@@ -491,14 +521,18 @@ def build():
     parts.append('<ellipse cx="150" cy="430" rx="44" ry="20" fill="#EDE3D0" opacity="0.7"/>')
 
     body = "".join(parts)
-    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" role="img" aria-label="가상 사무실 아이소메트릭 지도">%s</svg>'
-           % (W, Hc, W, Hc, body))
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" role="img" aria-label="가상 사무실 아이소메트릭 지도">'
+           '<g transform="translate(%.1f,%.1f) scale(%.2f)">%s</g></svg>'
+           % (W, Hc, W, Hc, TX, TY, S, body))
     return svg
 
 if __name__ == "__main__":
-    import sys
-    out = sys.argv[1] if len(sys.argv) > 1 else "office/office.svg"
+    import sys, json, os
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "office.svg")
     svg = build()
     with open(out, "w", encoding="utf-8") as f:
         f.write(svg)
-    print("wrote", out, len(svg), "bytes")
+    pins = os.path.join(os.path.dirname(os.path.abspath(out)), "pins.json")
+    with open(pins, "w", encoding="utf-8") as f:
+        json.dump(pin_positions(), f, ensure_ascii=False, indent=2)
+    print("wrote", out, len(svg), "bytes / pins", pin_positions())
