@@ -213,6 +213,13 @@ def room_open(cx, cy, floor=FLOOR, inset=10.0, slab=12.0):
     out.append(poly([left, bot, (bot[0], bot[1] + slab), (left[0], left[1] + slab)], SLAB))
     out.append(poly([bot, right, (right[0], right[1] + slab), (bot[0], bot[1] + slab)], SLAB_D))
     out.append(poly([top, right, bot, left], floor))
+    # 나뭇결
+    for i in range(1, 6):
+        t = i / 6.0
+        a = (top[0] + (left[0] - top[0]) * t, top[1] + (left[1] - top[1]) * t)
+        b = (right[0] + (bot[0] - right[0]) * t, right[1] + (bot[1] - right[1]) * t)
+        out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#C7A472" stroke-width="1.3" opacity="0.30" stroke-linecap="round"/>'
+                   % (a[0], a[1], b[0], b[1]))
     # 바닥 결 (은은한 안쪽 테두리)
     inn = 12
     out.append(poly([(top[0], top[1] + inn * 0.5), (right[0] - inn, right[1]),
