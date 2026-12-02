@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>내 자산 대시보드</title>
+<meta name="description" content="내 자산 대시보드 — 순자산·보유 포트폴리오·고정 구독 지출을 한 장으로">
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="자산대시보드">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --card-sub: #f7f9fc;
+    --text: #14171f;
+    --text-sub: #6b7280;
+    --text-muted: #9ca3af;
+    --border: #e7ebf2;
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+    --primary-text: #1d4ed8;
+    --blue: #3b82f6;
+    --green: #10b981;
+    --purple: #7c3aed;
+    --orange: #f59e0b;
+    --pink: #ec4899;
+    --teal: #14b8a6;
+    --up: #ef4444;
+    --down: #2563eb;
+    --shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+    --radius: 20px;
+    --radius-sm: 14px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218;
+      --card: #181c24;
+      --card-sub: #202632;
+      --text: #f3f4f6;
+      --text-sub: #9ca3af;
+      --text-muted: #6b7280;
+      --border: #2a3140;
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --primary-text: #60a5fa;
+      --up: #f87171;
+      --down: #60a5fa;
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .app {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 16px 16px 24px;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .title-wrap h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .meta-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+
+  .date-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary-text);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .sample-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.14);
+    color: #d97706;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+  }
+
+  .source-text {
+    font-size: 12.5px;
+    color: var(--text-sub);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 999px;
+    padding: 9px 14px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    transition: transform 0.1s ease, opacity 0.15s ease;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-outline {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  .btn-sm {
+    padding: 6px 12px;
+    font-size: 12.5px;
+  }
+
+  /* Segmented Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 9px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+
+  .tab-btn.active {
+    background: var(--text);
+    color: var(--card);
+  }
+
+  /* Layout Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  @media (min-width: 820px) {
+    .grid-2 {
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: start;
+    }
+    .grid-span-2 {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  .pill-tag {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-sub);
+    background: var(--card-sub);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  /* Hero */
+  .hero-label {
+    font-size: 13px;
+    color: var(--text-sub);
+    font-weight: 600;
+  }
+
+  .hero-amount {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 4px 0 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .capture-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--primary-soft);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+
+  .capture-banner-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--primary-text);
+  }
+
+  .capture-banner-sub {
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-top: 2px;
+  }
+
+  .stat-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .stat-box {
+    background: var(--card-sub);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+
+  .stat-box-label {
+    font-size: 12px;
+    color: var(--text-sub);
+    font-weight: 600;
+  }
+
+  .stat-box-val {
+    font-size: 17px;
+    font-weight: 800;
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-box-sub {
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 3px;
+  }
+
+  .up { color: var(--up); }
+  .down { color: var(--down); }
+  .muted { color: var(--text-sub); }
+
+  /* Goal */
+  .goal-wrap {
+    cursor: pointer;
+    padding: 4px 0 2px;
+  }
+
+  .goal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .goal-pct {
+    color: var(--primary-text);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 9px;
+    border-radius: 999px;
+    background: var(--card-sub);
+    overflow: hidden;
+  }
+
+  .progress-fill-goal {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #3b82f6 0%, #10b981 100%);
+    transition: width 0.35s ease;
+  }
+
+  /* Donut */
+  .donut-layout {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .donut-wrap {
+    position: relative;
+    width: 148px;
+    height: 148px;
+    flex-shrink: 0;
+    margin: 0 auto;
+  }
+
+  .donut-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .donut-center-label {
+    font-size: 11px;
+    color: var(--text-sub);
+    font-weight: 600;
+  }
+
+  .donut-center-val {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-top: 2px;
+  }
+
+  .legend-list {
+    flex: 1;
+    min-width: 190px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .legend-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13.5px;
+  }
+
+  .legend-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .legend-right {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .legend-amt {
+    font-weight: 800;
+  }
+
+  .legend-pct {
+    font-size: 12px;
+    color: var(--text-sub);
+    min-width: 40px;
+    text-align: right;
+  }
+
+  /* Trend */
+  .text-action {
+    border: none;
+    background: transparent;
+    color: var(--primary-text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 4px 6px;
+  }
+
+  .chart-box {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .snap-list {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .snap-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--card-sub);
+    padding: 11px 13px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+
+  .snap-date {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .snap-memo {
+    color: var(--text-sub);
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .snap-val {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  /* Portfolio Filter Pills */
+  .filter-scroll {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    scrollbar-width: none;
+  }
+
+  .filter-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pill {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .filter-pill.active {
+    background: var(--text);
+    color: var(--card);
+    border-color: var(--text);
+  }
+
+  /* Item Cards */
+  .item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .item-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 15px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.1s ease;
+  }
+
+  .item-card:active {
+    transform: scale(0.99);
+  }
+
+  .item-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .item-name {
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .item-sub {
+    font-size: 12.5px;
+    color: var(--text-sub);
+    margin-top: 3px;
+  }
+
+  .item-right {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .item-val {
+    font-size: 15.5px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .item-meta {
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-top: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .item-bar-track {
+    width: 100%;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--card-sub);
+    margin-top: 11px;
+    overflow: hidden;
+  }
+
+  .item-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+
+  /* Subscriptions */
+  .sub-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .toggle {
+    width: 42px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--border);
+    position: relative;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.18s ease;
+  }
+
+  .toggle.on {
+    background: var(--primary);
+  }
+
+  .toggle::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ffffff;
+    transition: transform 0.18s ease;
+  }
+
+  .toggle.on::after {
+    transform: translateX(18px);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 100;
+    padding: 12px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .modal-backdrop {
+      align-items: center;
+    }
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 460px;
+    background: var(--card);
+    border-radius: 22px;
+    padding: 20px;
+    max-height: 88vh;
+    overflow-y: auto;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+    margin-bottom: env(safe-area-inset-bottom);
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .modal-title {
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0;
+  }
+
+  .close-btn {
+    border: none;
+    background: var(--card-sub);
+    color: var(--text);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .form-group {
+    margin-bottom: 12px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-sub);
+    margin-bottom: 5px;
+  }
+
+  .form-input, .form-select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card-sub);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14.5px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .modal-actions .btn {
+    flex: 1;
+    justify-content: center;
+    padding: 11px 14px;
+  }
+
+  .btn-danger {
+    background: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--text-sub);
+  }
+
+  /* 안내 토스트 (설치한 앱에서는 채팅 링크로 넘어갈 수 없음) */
+  .toast-wrap {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 18px);
+    width: min(520px, calc(100vw - 32px));
+    padding: 13px 16px 14px;
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.95);
+    color: #f1f5f9;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.32);
+    font-size: 13.5px;
+    line-height: 1.5;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s ease, transform .18s ease;
+    z-index: 90;
+  }
+
+  .toast-wrap.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .toast-wrap b {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 3px;
+    color: #ffffff;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="title-wrap">
+      <h1>내 자산 대시보드</h1>
+      <div class="meta-row">
+        <span class="date-badge" id="baseDateBadge">기준 2026-12-02</span>
+        <span class="source-text" id="sourceText">샘플 포트폴리오 · 직접 수정 가능</span>
+        <button class="sample-badge hidden" id="clearSampleBtn" type="button" title="샘플 비우기">샘플 비우기 ✕</button>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-outline" id="addBtn" type="button">+ 추가</button>
+      <button class="btn btn-primary" id="captureBtn" type="button">📷 캡처 업데이트</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="화면 전환">
+    <button class="tab-btn active" data-tab="dashboard" type="button">대시보드</button>
+    <button class="tab-btn" data-tab="portfolio" type="button">보유 포트폴리오</button>
+    <button class="tab-btn" data-tab="subs" type="button">고정 구독 지출</button>
+  </nav>
+
+  <!-- TAB 1: DASHBOARD -->
+  <section id="tab-dashboard" class="grid grid-2">
+    <div class="card grid-span-2">
+      <div class="hero-label">총 순자산 (추정)</div>
+      <div class="hero-amount" id="totalNetWorth">0원</div>
+
+      <div class="capture-banner">
+        <div>
+          <div class="capture-banner-title">캡처 올리면 바로 그래프 반영돼요</div>
+          <div class="capture-banner-sub">토스·뱅크샐러드·mPOP 화면을 캡처해 Pickle 채팅에 올려주세요</div>
+        </div>
+        <button class="btn btn-primary btn-sm" id="captureBtnSm" type="button">올리기</button>
+      </div>
+
+      <div class="stat-pair">
+        <div class="stat-box">
+          <div class="stat-box-label">보유 주식 평가</div>
+          <div class="stat-box-val" id="stockTotalVal">0원</div>
+          <div class="stat-box-sub" id="stockPnlText">평가손익 0원</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">현금 · 파킹 비중</div>
+          <div class="stat-box-val" id="cashRatioVal">0%</div>
+          <div class="stat-box-sub muted" id="investRatioText">투자 0%</div>
+        </div>
+      </div>
+
+      <div class="goal-wrap" id="goalEditTrigger" title="탭해서 목표 수정">
+        <div class="goal-head">
+          <span id="goalLabel">🎯 목표 자금 (3,000만 원)</span>
+          <span class="goal-pct" id="goalPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill-goal" id="goalBar" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Asset Allocation -->
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">자산 종류별 구성</h2>
+        <span class="pill-tag">합계 기준</span>
+      </div>
+      <div class="donut-layout">
+        <div class="donut-wrap" id="donutContainer"></div>
+        <div class="legend-list" id="legendList"></div>
+      </div>
+    </div>
+
+    <!-- Asset Trend -->
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">자산 추이</h2>
+        <button class="text-action" id="addSnapBtn" type="button">+ 스냅샷 기록</button>
+      </div>
+      <div class="chart-box" id="trendChart"></div>
+      <div class="snap-list" id="snapList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: PORTFOLIO -->
+  <section id="tab-portfolio" class="hidden">
+    <div class="filter-scroll" id="portfolioFilters"></div>
+    <div class="item-list" id="portfolioList"></div>
+  </section>
+
+  <!-- TAB 3: SUBSCRIPTIONS -->
+  <section id="tab-subs" class="hidden">
+    <div class="sub-summary">
+      <div class="card">
+        <div class="stat-box-label">월 고정 지출</div>
+        <div class="stat-box-val" id="subMonthlyTotal" style="font-size:21px;margin-top:4px;">0원</div>
+        <div class="stat-box-sub muted" id="subActiveCount">활성 0건</div>
+      </div>
+      <div class="card">
+        <div class="stat-box-label">연간 환산 지출</div>
+        <div class="stat-box-val" id="subYearlyTotal" style="font-size:21px;margin-top:4px;">0원</div>
+        <div class="stat-box-sub muted">활성 항목 기준</div>
+      </div>
+    </div>
+    <div class="filter-scroll" id="subFilters"></div>
+    <div class="item-list" id="subList"></div>
+  </section>
+</div>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 class="modal-title" id="modalTitle">항목 추가</h3>
+      <button class="close-btn" id="modalClose" type="button">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  const CAT_META = {
+    '해외주식': { color: '#7c3aed', isInvest: true },
+    '국내주식': { color: '#f59e0b', isInvest: true },
+    '중개형 ISA': { color: '#8b5cf6', isInvest: true },
+    '입출금·파킹': { color: '#3b82f6', isInvest: false },
+    '예수금·CMA': { color: '#10b981', isInvest: false }
+  };
+
+  const DEFAULT_ASSETS = [
+    { id: 'a1', name: 'QQQM', cat: '해외주식', value: 8352438, qty: 22.78, avg: 380182, note: '22.78주 · 평단 380,182원' },
+    { id: 'a2', name: 'SBI 생활파킹통장', cat: '입출금·파킹', value: 5151362, qty: 0, avg: 0, note: '12-02 기준' },
+    { id: 'a3', name: '예수금·CMA 등 (계좌 잔액)', cat: '예수금·CMA', value: 4132542, qty: 0, avg: 0, note: '계좌·현금 잔액' },
+    { id: 'a4', name: 'KODEX 미국나스닥100', cat: '중개형 ISA', value: 2938470, qty: 123, avg: 25562, note: '123주 · 평단 25,562원' },
+    { id: 'a5', name: 'KODEX 미국S&P500', cat: '중개형 ISA', value: 2199000, qty: 100, avg: 23532, note: '100주 · 평단 23,532원' },
+    { id: 'a6', name: 'SCHD', cat: '해외주식', value: 1014050, qty: 21.60, avg: 46160, note: '21.60주 · 평단 46,160원' },
+    { id: 'a7', name: 'CEG (콘스텔레이션 에너지)', cat: '해외주식', value: 365461, qty: 1.085, avg: 452712, note: '1.085주 · 평단 452,712원' },
+    { id: 'a8', name: '적금', cat: '입출금·파킹', value: 322137, qty: 0, avg: 0, note: '정기적금' },
+    { id: 'a9', name: '기타 입출금', cat: '입출금·파킹', value: 125237, qty: 0, avg: 0, note: '자유저축 등' },
+    { id: 'a10', name: '맥쿼리인프라', cat: '국내주식', value: 97000, qty: 10, avg: 11315, note: '10주 · 평단 11,315원' }
+  ];
+
+  const DEFAULT_SNAPS = [
+    { id: 's1', date: '2026-09-30', label: '9월 말 기준', amount: 19500000 },
+    { id: 's2', date: '2026-10-27', label: '10-27 자산 반영', amount: 23268025 },
+    { id: 's3', date: '2026-11-06', label: '10월 포트폴리오 반영', amount: 23620000 },
+    { id: 's4', date: '2026-12-02', label: '12-02 포트폴리오 기준', amount: 24697697 }
+  ];
+
+  const DEFAULT_SUBS = [
+    { id: 'sub1', name: 'Claude Max', cat: 'AI·생산성', amount: 154000, day: 15, active: true, note: '월 $110' },
+    { id: 'sub2', name: '유튜브 프리미엄', cat: 'OTT·콘텐츠', amount: 14900, day: 5, active: true, note: '정기결제' },
+    { id: 'sub3', name: '휴대폰·인터넷', cat: '통신·생활', amount: 75000, day: 21, active: true, note: '통신요금 예시' }
+  ];
+
+  const DEFAULT_GOAL = { title: '목표 자금', target: 30000000 };
+
+  let activeTab = sessionStorage.getItem('asset_tab') || 'dashboard';
+  let portfolioFilter = '전체';
+  let subFilter = '전체';
+
+  function hasStoredPrefix(prefix) {
+    for (let i = 0; i < localStorage.length; i++) {
+      if (localStorage.key(i).startsWith(prefix)) return true;
+    }
+    return false;
+  }
+
+  function isSampleMode() {
+    return localStorage.getItem('meta:cleared') !== '1' && !hasStoredPrefix('asset:');
+  }
+
+  function readByPrefix(prefix, defaults) {
+    const out = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k.startsWith(prefix)) {
+        try {
+          out.push(JSON.parse(localStorage.getItem(k)));
+        } catch (e) {}
+      }
+    }
+    if (out.length > 0) return out;
+    if (localStorage.getItem('meta:cleared') === '1') return [];
+    return defaults.map(d => ({ ...d }));
+  }
+
+  function readGoal() {
+    const raw = localStorage.getItem('goal');
+    if (raw) {
+      try { return JSON.parse(raw); } catch (e) {}
+    }
+    return { ...DEFAULT_GOAL };
+  }
+
+  function materializeIfSample(prefix, defaults) {
+    if (!hasStoredPrefix(prefix) && localStorage.getItem('meta:cleared') !== '1') {
+      defaults.forEach(item => {
+        localStorage.setItem(prefix + item.id, JSON.stringify(item));
+      });
+    }
+  }
+
+  function fmtWon(n) {
+    return Math.round(n).toLocaleString('ko-KR') + '원';
+  }
+
+  function fmtMan(n) {
+    const man = Math.round(n / 10000);
+    return man.toLocaleString('ko-KR') + '만';
+  }
+
+  function todayStr() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function calcItemReturn(item) {
+    if (!item.qty || !item.avg || item.qty <= 0 || item.avg <= 0) return null;
+    const cost = item.qty * item.avg;
+    const diff = item.value - cost;
+    const pct = (diff / cost) * 100;
+    return { diff, pct };
+  }
+
+  function render() {
+    const assets = readByPrefix('asset:', DEFAULT_ASSETS).sort((a, b) => b.value - a.value);
+    const snaps = readByPrefix('snap:', DEFAULT_SNAPS).sort((a, b) => a.date.localeCompare(b.date));
+    const subs = readByPrefix('sub:', DEFAULT_SUBS).sort((a, b) => a.day - b.day);
+    const goal = readGoal();
+
+    const sample = isSampleMode();
+    document.getElementById('clearSampleBtn').classList.toggle('hidden', !sample);
+    document.getElementById('sourceText').textContent = sample
+      ? '샘플 포트폴리오 · 탭해서 수정/비우기'
+      : `총 ${assets.length}개 항목 · 자동 계산`;
+
+    const latestSnapDate = snaps.length ? snaps[snaps.length - 1].date : todayStr();
+    document.getElementById('baseDateBadge').textContent = `기준 ${latestSnapDate}`;
+
+    // Totals
+    const total = assets.reduce((s, x) => s + (Number(x.value) || 0), 0);
+    let stockVal = 0;
+    let stockCost = 0;
+    let hasCost = false;
+    let investVal = 0;
+    let cashVal = 0;
+
+    const catMap = { '입출금·파킹': 0, '예수금·CMA': 0, '해외주식': 0, '중개형 ISA': 0, '국내주식': 0 };
+
+    assets.forEach(a => {
+      const v = Number(a.value) || 0;
+      catMap[a.cat] = (catMap[a.cat] || 0) + v;
+      if (CAT_META[a.cat]?.isInvest) {
+        investVal += v;
+        stockVal += v;
+        if (a.qty > 0 && a.avg > 0) {
+          stockCost += a.qty * a.avg;
+          hasCost = true;
+        } else {
+          stockCost += v;
+        }
+      } else {
+        cashVal += v;
+      }
+    });
+
+    document.getElementById('totalNetWorth').textContent = fmtWon(total);
+    document.getElementById('stockTotalVal').textContent = fmtWon(stockVal);
+
+    const pnlEl = document.getElementById('stockPnlText');
+    if (hasCost) {
+      const pnl = stockVal - stockCost;
+      const sign = pnl > 0 ? '+' : '';
+      pnlEl.textContent = `평가손익 ${sign}${fmtWon(pnl)}`;
+      pnlEl.className = 'stat-box-sub ' + (pnl > 0 ? 'up' : pnl < 0 ? 'down' : 'muted');
+    } else {
+      pnlEl.textContent = '평가손익 미입력';
+      pnlEl.className = 'stat-box-sub muted';
+    }
+
+    const cashPct = total > 0 ? (cashVal / total) * 100 : 0;
+    const invPct = total > 0 ? (investVal / total) * 100 : 0;
+    document.getElementById('cashRatioVal').textContent = cashPct.toFixed(1) + '%';
+    document.getElementById('investRatioText').textContent = `투자 ${invPct.toFixed(1)}%`;
+
+    // Goal
+    const gTarget = Number(goal.target) || 1;
+    const gPct = Math.min(100, (total / gTarget) * 100);
+    document.getElementById('goalLabel').textContent = `🎯 ${goal.title} (${fmtMan(gTarget)} 원)`;
+    document.getElementById('goalPct').textContent = ((total / gTarget) * 100).toFixed(1) + '%';
+    document.getElementById('goalBar').style.width = gPct.toFixed(1) + '%';
+
+    renderDonut(catMap, total);
+    renderTrend(snaps);
+    renderPortfolio(assets, total);
+    renderSubs(subs);
+    syncTabs();
+  }
+
+  function renderDonut(catMap, total) {
+    const entries = Object.entries(catMap).filter(([, v]) => v > 0);
+    const r = 56;
+    const circ = 2 * Math.PI * r;
+    let offset = 0;
+
+    let circles = '';
+    if (total <= 0) {
+      circles = `<circle cx="74" cy="74" r="${r}" fill="none" stroke="var(--border)" stroke-width="22"/>`;
+    } else {
+      entries.forEach(([cat, val]) => {
+        const frac = val / total;
+        const len = frac * circ;
+        const color = CAT_META[cat]?.color || '#64748b';
+        circles += `<circle cx="74" cy="74" r="${r}" fill="none" stroke="${color}" stroke-width="22"
+          stroke-dasharray="${len} ${circ}" stroke-dashoffset="${-offset}" transform="rotate(-90 74 74)"/>`;
+        offset += len;
+      });
+    }
+
+    document.getElementById('donutContainer').innerHTML = `
+      <svg viewBox="0 0 148 148" width="148" height="148" aria-label="자산 구성 도넛 차트">
+        ${circles}
+      </svg>
+      <div class="donut-center">
+        <div class="donut-center-label">파악된 합계</div>
+        <div class="donut-center-val">${fmtMan(total)}</div>
+      </div>
+    `;
+
+    const legend = document.getElementById('legendList');
+    if (entries.length === 0) {
+      legend.innerHTML = `<div class="muted" style="font-size:13px;">자산을 추가하면 구성이 표시돼요.</div>`;
+      return;
+    }
+    legend.innerHTML = entries
+      .sort((a, b) => b[1] - a[1])
+      .map(([cat, val]) => {
+        const pct = total > 0 ? ((val / total) * 100).toFixed(1) : '0.0';
+        const color = CAT_META[cat]?.color || '#64748b';
+        return `
+          <div class="legend-row">
+            <div class="legend-left"><span class="dot" style="background:${color}"></span>${cat}</div>
+            <div class="legend-right">
+              <span class="legend-amt">${fmtMan(val)}</span>
+              <span class="legend-pct">${pct}%</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+  }
+
+  function renderTrend(snaps) {
+    const chartBox = document.getElementById('trendChart');
+    const listBox = document.getElementById('snapList');
+
+    if (snaps.length === 0) {
+      chartBox.innerHTML = `<div class="empty-state" style="padding:16px 0;">스냅샷을 기록하면 추이 그래프가 그려져요.</div>`;
+      listBox.innerHTML = '';
+      return;
+    }
+
+    const w = 360, h = 150;
+    const padL = 34, padR = 34, padT = 28, padB = 26;
+    const vals = snaps.map(s => s.amount);
+    const minV = Math.min(...vals);
+    const maxV = Math.max(...vals);
+    const span = maxV - minV || maxV * 0.1 || 1;
+
+    const pts = snaps.map((s, idx) => {
+      const x = snaps.length === 1 ? w / 2 : padL + (idx / (snaps.length - 1)) * (w - padL - padR);
+      const y = padT + (1 - (s.amount - (minV - span * 0.15)) / (span * 1.3)) * (h - padT - padB);
+      return { x, y, s };
+    });
+
+    const lineD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+    const areaD = `${lineD} L${pts[pts.length - 1].x.toFixed(1)},${h - padB} L${pts[0].x.toFixed(1)},${h - padB} Z`;
+
+    chartBox.innerHTML = `
+      <svg viewBox="0 0 ${w} ${h}" width="100%" height="auto" style="display:block;">
+        <defs>
+          <linearGradient id="trendGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0"/>
+          </linearGradient>
+        </defs>
+        ${pts.length > 1 ? `<path d="${areaD}" fill="url(#trendGrad)"/>` : ''}
+        ${pts.length > 1 ? `<path d="${lineD}" fill="none" stroke="#3b82f6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+        ${pts.map(p => `
+          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="var(--card)" stroke="#3b82f6" stroke-width="2.5"/>
+          <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--text)">${fmtMan(p.s.amount)}</text>
+          <text x="${p.x.toFixed(1)}" y="${h - 6}" text-anchor="middle" font-size="10" fill="var(--text-sub)">${p.s.date.slice(5)}</text>
+        `).join('')}
+      </svg>
+    `;
+
+    listBox.innerHTML = [...snaps].reverse().slice(0, 6).map(s => `
+      <div class="snap-row" data-snap-id="${s.id}">
+        <span class="snap-date">${s.date}</span>
+        <span class="snap-memo">${escapeHtml(s.label || '')}</span>
+        <span class="snap-val">${fmtWon(s.amount)}</span>
+      </div>
+    `).join('');
+
+    listBox.querySelectorAll('.snap-row').forEach(el => {
+      el.addEventListener('click', () => openSnapModal(el.dataset.snapId));
+    });
+  }
+
+  function renderPortfolio(assets, total) {
+    const cats = ['전체', '해외주식', '입출금·파킹', '예수금·CMA', '중개형 ISA', '국내주식'];
+    const filterEl = document.getElementById('portfolioFilters');
+    filterEl.innerHTML = cats.map(c =>
+      `<button class="filter-pill ${portfolioFilter === c ? 'active' : ''}" data-cat="${c}" type="button">${c}</button>`
+    ).join('');
+    filterEl.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        portfolioFilter = btn.dataset.cat;
+        render();
+      });
+    });
+
+    const filtered = portfolioFilter === '전체' ? assets : assets.filter(a => a.cat === portfolioFilter);
+    const listEl = document.getElementById('portfolioList');
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="card empty-state">등록된 항목이 없어요. 상단 <b>+ 추가</b>로 넣어보세요.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(a => {
+      const weight = total > 0 ? ((a.value / total) * 100) : 0;
+      const ret = calcItemReturn(a);
+      const color = CAT_META[a.cat]?.color || '#3b82f6';
+      let metaHtml = `<span class="muted">비중 ${weight.toFixed(1)}%</span>`;
+      if (ret) {
+        const sign = ret.pct > 0 ? '+' : '';
+        const cls = ret.pct > 0 ? 'up' : ret.pct < 0 ? 'down' : 'muted';
+        metaHtml = `<span class="${cls}">${sign}${ret.pct.toFixed(2)}% · ${weight.toFixed(1)}%</span>`;
+      }
+      const subParts = [a.cat];
+      if (a.qty > 0 && a.avg > 0) subParts.push(`${a.qty}주 · 평단 ${Number(a.avg).toLocaleString('ko-KR')}원`);
+      else if (a.note) subParts.push(a.note);
+
+      return `
+        <div class="item-card" data-asset-id="${a.id}">
+          <div class="item-top">
+            <div>
+              <div class="item-name">${escapeHtml(a.name)}</div>
+              <div class="item-sub">${escapeHtml(subParts.join(' · '))}</div>
+            </div>
+            <div class="item-right">
+              <div class="item-val">${fmtWon(a.value)}</div>
+              <div class="item-meta">${metaHtml}</div>
+            </div>
+          </div>
+          <div class="item-bar-track">
+            <div class="item-bar-fill" style="width:${Math.max(2, weight).toFixed(1)}%;background:${color}"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('.item-card').forEach(el => {
+      el.addEventListener('click', () => openAssetModal(el.dataset.assetId));
+    });
+  }
+
+  function renderSubs(subs) {
+    const activeSubs = subs.filter(s => s.active);
+    const monthly = activeSubs.reduce((sum, s) => sum + (Number(s.amount) || 0), 0);
+    document.getElementById('subMonthlyTotal').textContent = fmtWon(monthly);
+    document.getElementById('subYearlyTotal').textContent = fmtWon(monthly * 12);
+    document.getElementById('subActiveCount').textContent = `활성 ${activeSubs.length}건 / 전체 ${subs.length}건`;
+
+    const cats = ['전체', 'AI·생산성', 'OTT·콘텐츠', '통신·생활', '보험·금융'];
+    const filterEl = document.getElementById('subFilters');
+    filterEl.innerHTML = cats.map(c =>
+      `<button class="filter-pill ${subFilter === c ? 'active' : ''}" data-cat="${c}" type="button">${c}</button>`
+    ).join('');
+    filterEl.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        subFilter = btn.dataset.cat;
+        render();
+      });
+    });
+
+    const filtered = subFilter === '전체' ? subs : subs.filter(s => s.cat === subFilter);
+    const listEl = document.getElementById('subList');
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="card empty-state">등록된 구독 항목이 없어요.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(s => `
+      <div class="item-card" data-sub-id="${s.id}" style="opacity:${s.active ? 1 : 0.55}">
+        <div class="item-top" style="align-items:center;">
+          <div>
+            <div class="item-name">${escapeHtml(s.name)}</div>
+            <div class="item-sub">${escapeHtml(s.cat)} · 매월 ${s.day}일${s.note ? ' · ' + escapeHtml(s.note) : ''}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="item-val">${fmtWon(s.amount)}</div>
+            <button class="toggle ${s.active ? 'on' : ''}" data-toggle-sub="${s.id}" type="button" aria-label="활성 전환"></button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    listEl.querySelectorAll('[data-toggle-sub]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        materializeIfSample('sub:', DEFAULT_SUBS);
+        const id = btn.dataset.toggleSub;
+        const raw = localStorage.getItem('sub:' + id);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          obj.active = !obj.active;
+          localStorage.setItem('sub:' + id, JSON.stringify(obj));
+          render();
+        }
+      });
+    });
+
+    listEl.querySelectorAll('.item-card').forEach(el => {
+      el.addEventListener('click', () => openSubModal(el.dataset.subId));
+    });
+  }
+
+  function syncTabs() {
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.tab === activeTab);
+    });
+    document.getElementById('tab-dashboard').classList.toggle('hidden', activeTab !== 'dashboard');
+    document.getElementById('tab-portfolio').classList.toggle('hidden', activeTab !== 'portfolio');
+    document.getElementById('tab-subs').classList.toggle('hidden', activeTab !== 'subs');
+  }
+
+  // Modals
+  const backdrop = document.getElementById('modalBackdrop');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalBody = document.getElementById('modalBody');
+
+  function openModal(title, html) {
+    modalTitle.textContent = title;
+    modalBody.innerHTML = html;
+    backdrop.classList.add('open');
+  }
+
+  function closeModal() {
+    backdrop.classList.remove('open');
+  }
+
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  backdrop.addEventListener('click', e => { if (e.target === backdrop) closeModal(); });
+
+  function openAssetModal(id) {
+    const assets = readByPrefix('asset:', DEFAULT_ASSETS);
+    const existing = id ? assets.find(x => x.id === id) : null;
+    openModal(existing ? '자산 항목 수정' : '새 자산 추가', `
+      <div class="form-group">
+        <label class="form-label">종목 / 계좌명</label>
+        <input class="form-input" id="fName" value="${escapeHtml(existing?.name || '')}" placeholder="예: QQQM, 파킹통장">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">분류</label>
+          <select class="form-select" id="fCat">
+            ${Object.keys(CAT_META).map(c => `<option value="${c}" ${existing?.cat === c ? 'selected' : ''}>${c}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">평가금액 / 잔액 (원)</label>
+          <input class="form-input" id="fVal" type="number" value="${existing ? existing.value : ''}" placeholder="1000000">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">보유 수량 (선택)</label>
+          <input class="form-input" id="fQty" type="number" step="any" value="${existing?.qty || ''}" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">평균 단가 (선택)</label>
+          <input class="form-input" id="fAvg" type="number" step="any" value="${existing?.avg || ''}" placeholder="0">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">메모 (선택)</label>
+        <input class="form-input" id="fNote" value="${escapeHtml(existing?.note || '')}" placeholder="예: 삼성증권, 12-02 기준">
+      </div>
+      <div class="modal-actions">
+        ${existing ? `<button class="btn btn-danger" id="fDel" type="button">삭제</button>` : ''}
+        <button class="btn btn-primary" id="fSave" type="button">저장</button>
+      </div>
+    `);
+
+    document.getElementById('fSave').addEventListener('click', () => {
+      const name = document.getElementById('fName').value.trim();
+      const val = Number(document.getElementById('fVal').value) || 0;
+      if (!name) return;
+      materializeIfSample('asset:', DEFAULT_ASSETS);
+      localStorage.removeItem('meta:cleared');
+      const itemId = existing ? existing.id : 'a' + Date.now();
+      const obj = {
+        id: itemId,
+        name,
+        cat: document.getElementById('fCat').value,
+        value: val,
+        qty: Number(document.getElementById('fQty').value) || 0,
+        avg: Number(document.getElementById('fAvg').value) || 0,
+        note: document.getElementById('fNote').value.trim()
+      };
+      localStorage.setItem('asset:' + itemId, JSON.stringify(obj));
+      closeModal();
+      render();
+    });
+
+    if (existing) {
+      document.getElementById('fDel').addEventListener('click', () => {
+        materializeIfSample('asset:', DEFAULT_ASSETS);
+        localStorage.removeItem('asset:' + existing.id);
+        if (!hasStoredPrefix('asset:')) localStorage.setItem('meta:cleared', '1');
+        closeModal();
+        render();
+      });
+    }
+  }
+
+  function openSubModal(id) {
+    const subs = readByPrefix('sub:', DEFAULT_SUBS);
+    const existing = id ? subs.find(x => x.id === id) : null;
+    const cats = ['AI·생산성', 'OTT·콘텐츠', '통신·생활', '보험·금융'];
+    openModal(existing ? '고정 지출 수정' : '새 고정 지출 추가', `
+      <div class="form-group">
+        <label class="form-label">서비스 / 항목명</label>
+        <input class="form-input" id="sName" value="${escapeHtml(existing?.name || '')}" placeholder="예: Claude Max">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">분류</label>
+          <select class="form-select" id="sCat">
+            ${cats.map(c => `<option value="${c}" ${existing?.cat === c ? 'selected' : ''}>${c}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">월 금액 (원)</label>
+          <input class="form-input" id="sAmt" type="number" value="${existing ? existing.amount : ''}" placeholder="15000">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">결제일 (1~31)</label>
+          <input class="form-input" id="sDay" type="number" min="1" max="31" value="${existing?.day || 1}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">메모 (선택)</label>
+          <input class="form-input" id="sNote" value="${escapeHtml(existing?.note || '')}" placeholder="예: 자동이체">
+        </div>
+      </div>
+      <div class="modal-actions">
+        ${existing ? `<button class="btn btn-danger" id="sDel" type="button">삭제</button>` : ''}
+        <button class="btn btn-primary" id="sSave" type="button">저장</button>
+      </div>
+    `);
+
+    document.getElementById('sSave').addEventListener('click', () => {
+      const name = document.getElementById('sName').value.trim();
+      if (!name) return;
+      materializeIfSample('sub:', DEFAULT_SUBS);
+      const itemId = existing ? existing.id : 'sub' + Date.now();
+      const obj = {
+        id: itemId,
+        name,
+        cat: document.getElementById('sCat').value,
+        amount: Number(document.getElementById('sAmt').value) || 0,
+        day: Math.min(31, Math.max(1, Number(document.getElementById('sDay').value) || 1)),
+        active: existing ? existing.active : true,
+        note: document.getElementById('sNote').value.trim()
+      };
+      localStorage.setItem('sub:' + itemId, JSON.stringify(obj));
+      closeModal();
+      render();
+    });
+
+    if (existing) {
+      document.getElementById('sDel').addEventListener('click', () => {
+        materializeIfSample('sub:', DEFAULT_SUBS);
+        localStorage.removeItem('sub:' + existing.id);
+        closeModal();
+        render();
+      });
+    }
+  }
+
+  function openSnapModal(id) {
+    const snaps = readByPrefix('snap:', DEFAULT_SNAPS);
+    const existing = id ? snaps.find(x => x.id === id) : null;
+    const assets = readByPrefix('asset:', DEFAULT_ASSETS);
+    const currentTotal = assets.reduce((s, x) => s + (Number(x.value) || 0), 0);
+
+    openModal(existing ? '스냅샷 수정' : '자산 스냅샷 기록', `
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">날짜</label>
+          <input class="form-input" id="pDate" type="date" value="${existing?.date || todayStr()}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">순자산 (원)</label>
+          <input class="form-input" id="pAmt" type="number" value="${existing ? existing.amount : currentTotal}">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">메모</label>
+        <input class="form-input" id="pLabel" value="${escapeHtml(existing?.label || '현재 자산 기록')}" placeholder="예: 12월 초 점검">
+      </div>
+      <div class="modal-actions">
+        ${existing ? `<button class="btn btn-danger" id="pDel" type="button">삭제</button>` : ''}
+        <button class="btn btn-primary" id="pSave" type="button">저장</button>
+      </div>
+    `);
+
+    document.getElementById('pSave').addEventListener('click', () => {
+      materializeIfSample('snap:', DEFAULT_SNAPS);
+      const itemId = existing ? existing.id : 's' + Date.now();
+      const obj = {
+        id: itemId,
+        date: document.getElementById('pDate').value || todayStr(),
+        amount: Number(document.getElementById('pAmt').value) || 0,
+        label: document.getElementById('pLabel').value.trim()
+      };
+      localStorage.setItem('snap:' + itemId, JSON.stringify(obj));
+      closeModal();
+      render();
+    });
+
+    if (existing) {
+      document.getElementById('pDel').addEventListener('click', () => {
+        materializeIfSample('snap:', DEFAULT_SNAPS);
+        localStorage.removeItem('snap:' + existing.id);
+        closeModal();
+        render();
+      });
+    }
+  }
+
+  document.getElementById('goalEditTrigger').addEventListener('click', () => {
+    const g = readGoal();
+    openModal('목표 자금 설정', `
+      <div class="form-group">
+        <label class="form-label">목표 이름</label>
+        <input class="form-input" id="gTitle" value="${escapeHtml(g.title)}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">목표 금액 (원)</label>
+        <input class="form-input" id="gTarget" type="number" value="${g.target}">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="gSave" type="button">저장</button>
+      </div>
+    `);
+    document.getElementById('gSave').addEventListener('click', () => {
+      const title = document.getElementById('gTitle').value.trim() || '목표 자금';
+      const target = Number(document.getElementById('gTarget').value) || 10000000;
+      localStorage.setItem('goal', JSON.stringify({ title, target }));
+      closeModal();
+      render();
+    });
+  });
+
+  document.getElementById('clearSampleBtn').addEventListener('click', () => {
+    localStorage.setItem('meta:cleared', '1');
+    render();
+  });
+
+  document.getElementById('addBtn').addEventListener('click', () => {
+    if (activeTab === 'subs') openSubModal(null);
+    else openAssetModal(null);
+  });
+
+  document.getElementById('addSnapBtn').addEventListener('click', () => openSnapModal(null));
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeTab = btn.dataset.tab;
+      sessionStorage.setItem('asset_tab', activeTab);
+      syncTabs();
+    });
+  });
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, m => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+  }
+
+  render();
+
+  /* ── 캡처 안내 토스트 ────────────────────────────────────────
+     정적 호스팅(GitHub Pages)으로 설치한 앱에서는 prompt: 채팅 링크가
+     열리지 않으므로, 버튼을 누르면 채팅으로 보내는 방법을 안내한다. */
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+
+  function showToast(title, body) {
+    if (!toastEl) return;
+    toastEl.textContent = '';
+    const t = document.createElement('b');
+    t.textContent = title;
+    const b = document.createElement('span');
+    b.textContent = body;
+    toastEl.appendChild(t);
+    toastEl.appendChild(b);
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 4200);
+  }
+
+  function captureNotice() {
+    showToast('캡처는 Pickle 채팅으로 보내주세요',
+      '설치한 앱에서는 채팅이 바로 열리지 않아요. 토스·뱅크샐러드·mPOP 화면을 캡처해 Pickle 채팅에 올리면 대시보드에 반영해 드립니다.');
+  }
+
+  document.getElementById('captureBtn').addEventListener('click', captureNotice);
+  document.getElementById('captureBtnSm').addEventListener('click', captureNotice);
+})();
+</script>
+<script>
+  /* PWA 설치·오프라인 동작용 서비스 워커 */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>
