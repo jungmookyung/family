@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>목·어깨·등 마사지 · 유튜브 가이드</title>
+<meta name="description" content="유튜브 영상과 함께하는 3·5·10분 목·어깨·등 셀프 마사지 루틴">
+<meta name="theme-color" content="#4a7380">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="마사지">
+<script>
+  window.__ytReady = false;
+  window.__ytHooks = [];
+  window.onYouTubeIframeAPIReady = function () {
+    window.__ytReady = true;
+    (window.__ytHooks || []).forEach(function (fn) { try { fn(); } catch (e) {} });
+    window.__ytHooks = [];
+  };
+</script>
+<script src="https://www.youtube.com/iframe_api" async></script>
+<style>
+  :root {
+    --bg: #f3f5f7;
+    --bg-grad: radial-gradient(circle at 15% 0%, #e4ecee 0%, #f3f5f7 50%, #f6f4ef 100%);
+    --card: #ffffff;
+    --card-sub: #f4f7f8;
+    --border: rgba(68, 97, 108, 0.14);
+    --border-strong: rgba(68, 97, 108, 0.38);
+    --text: #1c2427;
+    --text-sub: #5f6e74;
+    --text-muted: #8b989e;
+    --accent: #4a7380;
+    --accent-dark: #385964;
+    --accent-soft: #e4eff2;
+    --warm-bg: #fdf2ee;
+    --warm-text: #a56450;
+    --warm-border: rgba(165, 100, 80, 0.22);
+    --shadow: 0 8px 24px rgba(32, 52, 60, 0.06);
+    --shadow-fab: 0 10px 28px rgba(38, 62, 71, 0.22);
+    --ring-track: #e3eaed;
+    --svg-line: #c5d2d7;
+    --svg-body: #fafcfd;
+  }
+  [data-theme="dark"] {
+    --bg: #101416;
+    --bg-grad: radial-gradient(circle at 15% 0%, #182226 0%, #101416 55%, #121415 100%);
+    --card: #192023;
+    --card-sub: #212a2e;
+    --border: rgba(154, 194, 206, 0.14);
+    --border-strong: rgba(130, 179, 194, 0.45);
+    --text: #edf2f4;
+    --text-sub: #a4b4ba;
+    --text-muted: #6e7e85;
+    --accent: #73a4b3;
+    --accent-dark: #8ebac7;
+    --accent-soft: rgba(115, 164, 179, 0.18);
+    --warm-bg: rgba(196, 124, 102, 0.15);
+    --warm-text: #e39e89;
+    --warm-border: rgba(227, 158, 137, 0.25);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+    --shadow-fab: 0 10px 28px rgba(0, 0, 0, 0.55);
+    --ring-track: #263136;
+    --svg-line: #46575e;
+    --svg-body: #1d262a;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    background-image: var(--bg-grad);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 16px 16px calc(108px + env(safe-area-inset-bottom));
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .icon-actions { display: flex; gap: 8px; }
+  .icon-btn {
+    height: 38px;
+    min-width: 38px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    font-family: inherit;
+  }
+  .icon-btn.muted { color: var(--text-muted); }
+
+  h1.page-title {
+    margin: 4px 0 10px;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+
+  .status-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-sub);
+  }
+  .status-chip .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .status-chip.done {
+    background: var(--accent-soft);
+    border-color: var(--border-strong);
+    color: var(--accent-dark);
+  }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 520px) {
+    .mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mode-card.span-mobile {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mode-card.span-mobile .mode-desc { margin-bottom: 0; }
+  }
+  .mode-card {
+    position: relative;
+    text-align: left;
+    padding: 13px 14px;
+    border-radius: 18px;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text);
+    transition: border-color .15s, transform .12s;
+  }
+  .mode-card:active { transform: scale(0.985); }
+  .mode-card.active {
+    border-color: var(--accent);
+    background: linear-gradient(180deg, var(--card) 0%, var(--accent-soft) 160%);
+  }
+  .mode-check {
+    position: absolute;
+    top: 11px;
+    right: 11px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .mode-card.active .mode-check { display: flex; }
+  .mode-name {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 2px;
+    padding-right: 24px;
+  }
+  .mode-desc {
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-bottom: 8px;
+  }
+  .mode-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 860px) {
+    .main-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: start;
+    }
+  }
+  .col-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .card-title { font-size: 15px; font-weight: 700; }
+  .card-sub { font-size: 13px; color: var(--text-sub); font-weight: 600; }
+
+  .step-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .step-kicker { font-size: 13.5px; font-weight: 700; color: var(--text-sub); }
+  .reset-btn {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card-sub);
+    color: var(--text-sub);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .seg-bar { display: flex; gap: 5px; margin-bottom: 16px; }
+  .seg-item {
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--ring-track);
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    transition: background .2s, transform .15s;
+  }
+  .seg-item.done { background: var(--accent); opacity: 0.45; }
+  .seg-item.active { background: var(--accent); opacity: 1; transform: scaleY(1.25); }
+
+  .timer-hero { text-align: center; padding: 4px 0 6px; }
+  .cur-title { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+  .cur-sub { margin: 4px 0 2px; font-size: 14px; color: var(--text-sub); }
+  .cur-dur { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+  .side-alert {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .side-alert.swap {
+    background: var(--warm-bg);
+    color: var(--warm-text);
+    animation: pulsePop .5s ease;
+  }
+  @keyframes pulsePop {
+    0% { transform: scale(0.95); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+
+  .ring-wrap {
+    position: relative;
+    width: 210px;
+    height: 210px;
+    margin: 14px auto 4px;
+  }
+  .ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring-track { fill: none; stroke: var(--ring-track); stroke-width: 10; }
+  .ring-prog {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 10;
+    stroke-linecap: round;
+    transition: stroke-dashoffset .35s linear;
+  }
+  .ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .ring-time {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .ring-label { margin-top: 4px; font-size: 13.5px; font-weight: 600; color: var(--text-sub); }
+
+  /* ---- 실제 손 마사지 장면 ---- */
+  .stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #cdbfb2;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+    isolation: isolate;
+  }
+  .stage-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0;
+    transition: opacity .45s ease;
+    will-change: transform;
+  }
+  .stage-img.loaded { opacity: 1; }
+  .stage-img.kb { animation: kenburns 18s ease-out both; }
+  @keyframes kenburns {
+    from { transform: scale(1.07); }
+    to { transform: scale(1); }
+  }
+  [data-theme="dark"] .stage-img { filter: brightness(.84) saturate(.95); }
+  .stage-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(18,22,24,0) 54%, rgba(18,22,24,.46) 100%),
+      radial-gradient(125% 95% at 50% 42%, rgba(0,0,0,0) 62%, rgba(0,0,0,.18) 100%);
+  }
+  .stage-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .stage-tag {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(16,20,22,.44);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .stage-tag .live {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ffd7b4;
+    animation: livePulse 1.9s ease-out infinite;
+  }
+  @keyframes livePulse {
+    0% { box-shadow: 0 0 0 0 rgba(255,215,180,.7); }
+    100% { box-shadow: 0 0 0 9px rgba(255,215,180,0); }
+  }
+  .stage-cap {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    margin: 0 2px 12px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .ov-flow {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 3.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 9 13;
+    filter: drop-shadow(0 1px 3px rgba(0,0,0,.55));
+    animation: ovFlow 1.5s linear infinite;
+  }
+  .ov-flow-glow {
+    fill: none;
+    stroke: rgba(255,255,255,.34);
+    stroke-width: 11;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: blur(3px);
+  }
+  @keyframes ovFlow { to { stroke-dashoffset: -44; } }
+  .ov-arrow { fill: #fff; }
+  .ov-glide {
+    fill: #fffdf8;
+    filter: drop-shadow(0 0 7px rgba(255,224,190,.95));
+    animation: ovGlide 1.7s ease-in-out infinite;
+  }
+  @keyframes ovGlide {
+    0%, 100% { opacity: .3; }
+    45% { opacity: .98; }
+  }
+  .ov-core {
+    fill: #fff;
+    filter: drop-shadow(0 0 8px rgba(255,214,175,.95));
+  }
+  .ov-ring {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.2;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ovRing 2.3s ease-out infinite;
+  }
+  .ov-ring.d2 { animation-delay: 1.15s; }
+  @keyframes ovRing {
+    0% { transform: scale(.55); opacity: .9; }
+    75% { opacity: 0; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
+  .ov-loop {
+    fill: none;
+    stroke: rgba(255,255,255,.85);
+    stroke-width: 2.2;
+    stroke-dasharray: 5 7;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ovSpin 3.4s linear infinite;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,.45));
+  }
+  @keyframes ovSpin { to { transform: rotate(360deg); } }
+  .ov-breath {
+    fill: none;
+    stroke: rgba(255,226,198,.75);
+    stroke-width: 2;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ovBreath 4.4s ease-in-out infinite;
+  }
+  .ov-breath.d2 { animation-delay: 2.2s; }
+  @keyframes ovBreath {
+    0% { transform: scale(.42); opacity: 0; }
+    35% { opacity: .85; }
+    100% { transform: scale(1.12); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stage-img.kb, .ov-flow, .ov-glide, .ov-ring, .ov-loop, .ov-breath, .stage-tag .live { animation: none !important; }
+    .ov-ring { opacity: .55; }
+  }
+
+  .tool-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .tool-tag {
+    padding: 3px 9px;
+    border-radius: 7px;
+    background: var(--warm-bg);
+    color: var(--warm-text);
+    border: 1px solid var(--warm-border);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .tool-name { font-size: 13.5px; font-weight: 700; }
+  .dir-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .guide-body { margin: 0 0 12px; font-size: 14.5px; line-height: 1.6; }
+  .tip-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .tip-list li { position: relative; padding-left: 14px; font-size: 13px; color: var(--text-sub); }
+  .tip-list li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 8px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--warm-text);
+    opacity: 0.7;
+  }
+
+  .routine-list { display: flex; flex-direction: column; gap: 6px; }
+  .routine-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    color: var(--text);
+    transition: background .15s;
+  }
+  .routine-item:hover { background: var(--card-sub); }
+  .routine-item.active { background: var(--accent-soft); border-color: var(--border-strong); }
+  .step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--ring-track);
+    color: var(--text-sub);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .routine-item.active .step-num { background: var(--accent); color: #fff; }
+  .routine-item.done .step-num { background: var(--accent-soft); color: var(--accent-dark); }
+  .routine-info { flex: 1; min-width: 0; }
+  .routine-name {
+    font-size: 14.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .routine-sub { font-size: 12.5px; color: var(--text-sub); }
+  .routine-time {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+  .routine-item.active .routine-time { color: var(--accent-dark); }
+
+  .streak-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .streak-big { display: flex; align-items: baseline; gap: 4px; }
+  .streak-num { font-size: 36px; font-weight: 800; color: var(--accent); line-height: 1; }
+  .streak-unit { font-size: 15px; font-weight: 700; color: var(--text-sub); }
+  .streak-note { text-align: right; font-size: 12.5px; color: var(--text-sub); }
+  .cal-14 { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 4px; margin-bottom: 10px; }
+  @media (max-width: 420px) { .cal-14 { gap: 3px; } }
+  .cal-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .cal-dow { font-size: 10.5px; color: var(--text-muted); font-weight: 600; }
+  .cal-box {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 7px;
+    background: var(--ring-track);
+    border: 1.5px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .cal-day.today .cal-box { border-color: var(--accent); }
+  .cal-day.checked .cal-box { background: var(--accent); }
+  .quick-done-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .quick-btn {
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .mood-row { display: flex; gap: 6px; align-items: center; }
+  .mood-chip {
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card-sub);
+    color: var(--text-sub);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .mood-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .know-list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .know-list li { display: flex; gap: 9px; font-size: 13.5px; color: var(--text-sub); line-height: 1.55; }
+  .know-list li b { color: var(--text); }
+  .disclaimer { margin-top: 12px; font-size: 11.5px; color: var(--text-muted); }
+
+  .done-banner {
+    display: none;
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 16px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border-strong);
+    text-align: center;
+  }
+  .done-banner.show { display: block; }
+  .done-banner h3 { margin: 0 0 4px; font-size: 16px; color: var(--accent-dark); }
+  .done-banner p { margin: 0 0 10px; font-size: 13px; color: var(--text-sub); }
+  .prompt-link {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .player-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    pointer-events: none;
+    z-index: 30;
+  }
+  .ctrl-btn {
+    pointer-events: auto;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    box-shadow: var(--shadow-fab);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .12s;
+  }
+  .ctrl-btn:active { transform: scale(0.93); }
+  .ctrl-sm { width: 50px; height: 50px; border-radius: 50%; }
+  .ctrl-play { width: 68px; height: 68px; border-radius: 50%; background: var(--accent); color: #fff; border-color: transparent; }
+
+  /* ---- 가이드 탭 · 유튜브 플레이어 ---- */
+  .guide-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .guide-tabs {
+    display: inline-flex;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--card-sub);
+    border: 1px solid var(--border);
+  }
+  .guide-tab {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .guide-tab.active { background: var(--card); color: var(--text); box-shadow: var(--shadow); }
+  .guide-panel { display: none; }
+  .guide-panel.active { display: block; }
+
+  .video-shell {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #0a0e10;
+    border: 1px solid var(--border);
+  }
+  .video-shell iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: linear-gradient(160deg, #21343a 0%, #0b1113 100%);
+    color: #d8e4e8;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-align: center;
+    padding: 12px;
+    pointer-events: none;
+    transition: opacity .35s ease;
+  }
+  .video-cover.hide { opacity: 0; }
+  .video-cover .spin {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 2.5px solid rgba(216,228,232,.25);
+    border-top-color: #d8e4e8;
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .video-cover .warn { color: #ffd7b4; font-weight: 700; }
+
+  .video-meta { display: flex; align-items: flex-start; gap: 9px; margin: 11px 2px 0; }
+  .chan-chip {
+    flex: 0 0 auto;
+    padding: 3px 9px;
+    border-radius: 8px;
+    background: var(--warm-bg);
+    color: var(--warm-text);
+    border: 1px solid var(--warm-border);
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+  .video-name { font-size: 13px; font-weight: 700; line-height: 1.4; }
+  .video-seg { font-size: 12px; color: var(--text-sub); font-weight: 600; margin-top: 2px; }
+  .video-seg b { color: var(--accent-dark); font-family: "JetBrains Mono", Pretendard, monospace; }
+
+  .video-links { display: flex; gap: 8px; flex-wrap: wrap; margin: 9px 2px 0; }
+  .link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .link-btn.ghost {
+    background: var(--card-sub);
+    color: var(--text-sub);
+    border-color: var(--border);
+  }
+  .video-note { margin: 8px 2px 14px; font-size: 11.5px; line-height: 1.45; color: var(--text-muted); font-weight: 600; }
+
+  .src-list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .src-list li { display: flex; gap: 10px; align-items: flex-start; }
+  .src-thumb {
+    flex: 0 0 auto;
+    width: 74px;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    object-fit: cover;
+    background: var(--ring-track);
+    border: 1px solid var(--border);
+  }
+  .src-info { min-width: 0; }
+  .src-info a { color: var(--text); font-size: 12.5px; font-weight: 700; text-decoration: none; line-height: 1.35; display: block; }
+  .src-info a:hover { text-decoration: underline; }
+  .src-info span { display: block; font-size: 11.5px; color: var(--text-sub); margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="badge-pill" id="topBadge">💆‍♂️ 뭉친 목·어깨·등 풀기</span>
+    <div class="icon-actions">
+      <button class="icon-btn" id="soundBtn" type="button">🔊 음성+효과음</button>
+      <button class="icon-btn" id="themeBtn" type="button">🌙</button>
+    </div>
+  </div>
+
+  <h1 class="page-title">목·어깨·등 마사지</h1>
+
+  <div class="status-row">
+    <div class="status-chip" id="todayChip"><span class="dot"></span><span id="todayChipText">오늘은 아직이에요</span></div>
+    <div class="status-chip" id="streakChip">연속 0일</div>
+    <div class="status-chip" id="totalChip">누적 0회</div>
+  </div>
+
+  <div class="mode-grid">
+    <button class="mode-card" data-mode="quick3" type="button">
+      <span class="mode-check">✓</span>
+      <div class="mode-name">3분 틈새 케어</div>
+      <div class="mode-desc">운전·업무 중 목·어깨</div>
+      <span class="mode-pill">3:00 · 4단계</span>
+    </button>
+    <button class="mode-card" data-mode="quick5" type="button">
+      <span class="mode-check">✓</span>
+      <div class="mode-name">5분 퀵 등·어깨</div>
+      <div class="mode-desc">거북목·승모근 빠르게</div>
+      <span class="mode-pill">5:00 · 6단계</span>
+    </button>
+    <button class="mode-card span-mobile active" data-mode="deep10" type="button">
+      <span class="mode-check">✓</span>
+      <div>
+        <div class="mode-name">10분 정밀 이완</div>
+        <div class="mode-desc">뒷목부터 날개뼈·등까지</div>
+      </div>
+      <span class="mode-pill">10:00 · 9단계</span>
+    </button>
+  </div>
+
+  <div class="main-grid">
+    <div class="col-stack">
+      <section class="card">
+        <div class="step-meta">
+          <span class="step-kicker" id="stepKicker">준비 · 1/9</span>
+          <button class="reset-btn" id="resetBtn" type="button">↺ 처음부터</button>
+        </div>
+        <div class="seg-bar" id="segBar"></div>
+
+        <div class="timer-hero">
+          <h2 class="cur-title" id="curTitle">호흡 & 어깨 힘 빼기</h2>
+          <p class="cur-sub" id="curSub">크림·오일 바르고 긴장 풀기</p>
+          <div class="cur-dur" id="curDur">1분</div>
+          <div class="side-alert" id="sideAlert" style="display:none;"></div>
+        </div>
+
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 120 120">
+            <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+            <circle class="ring-prog" id="ringProg" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="0"></circle>
+          </svg>
+          <div class="ring-center">
+            <div class="ring-time" id="ringTime">1:00</div>
+            <div class="ring-label" id="ringLabel">준비</div>
+          </div>
+        </div>
+
+        <div class="done-banner" id="doneBanner">
+          <h3>✨ 오늘 목·어깨·등 케어 완료!</h3>
+          <p>수고하셨어요. 오늘 날짜가 자동으로 기록됐어요.</p>
+          <a class="prompt-link" href="prompt:목·어깨·등 마사지 루틴 끝냈어! 오늘 기록 확인해 줘.">루틴 완료 알리기</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="guide-head">
+          <span class="card-title">가이드</span>
+          <div class="guide-tabs" role="tablist" aria-label="가이드 보기 방식">
+            <button class="guide-tab active" data-panel="video" type="button" role="tab" aria-selected="true">🎬 영상 가이드</button>
+            <button class="guide-tab" data-panel="photo" type="button" role="tab" aria-selected="false">📷 사진 가이드</button>
+          </div>
+        </div>
+
+        <div class="guide-panel active" id="panelVideo">
+          <div class="video-shell">
+            <div id="ytPlayer"></div>
+            <div class="video-cover" id="videoCover">
+              <div class="spin"></div>
+              <span>영상 플레이어를 불러오는 중…</span>
+            </div>
+          </div>
+          <div class="video-meta">
+            <span class="chan-chip" id="vidChannel">피지컬갤러리</span>
+            <div>
+              <div class="video-name" id="vidTitle">자기전 10분 목 스트레칭</div>
+              <div class="video-seg" id="vidSeg">이 구간부터 <b>0:23</b> · 목 돌리기</div>
+            </div>
+          </div>
+          <div class="video-links">
+            <a class="link-btn" id="ytOpen" href="https://www.youtube.com/watch?v=ZEnJ4UpEpyQ&amp;t=23s" target="_blank" rel="noopener">▶ 유튜브 앱에서 크게 보기 ↗</a>
+            <button class="link-btn ghost" id="vidSoundBtn" type="button">🔇 영상 소리 끔</button>
+          </div>
+          <p class="video-note">스텝이 바뀌면 해당 부위 영상이 그 구간부터 바로 재생돼요. 브라우저 정책상 처음에는 음소거로 시작하니, 소리가 필요하면 '영상 소리'를 눌러 주세요.</p>
+        </div>
+
+        <div class="guide-panel" id="panelPhoto">
+          <div class="stage" id="stage">
+            <img class="stage-img" id="stageImg" src="step-neck.jpg" alt="실제 손으로 목과 어깨를 마사지하는 장면">
+            <span class="stage-shade"></span>
+            <svg class="stage-overlay" id="stageOverlay" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+            <span class="stage-tag"><span class="live"></span><span id="stageTag">준비</span></span>
+          </div>
+          <p class="stage-cap"><span aria-hidden="true">📷</span><span>실제 마사지 장면이에요 · 빛나는 지점과 손이 흐르는 방향을 그대로 따라 해보세요</span></p>
+        </div>
+
+        <div class="tool-row">
+          <span class="tool-tag">도구</span>
+          <span class="tool-name" id="toolName">손가락·괄사</span>
+        </div>
+        <div class="dir-pill" id="dirPill">➔ 어깨 힘 빼고 천천히 호흡</div>
+        <p class="guide-body" id="guideBody"></p>
+        <ul class="tip-list" id="tipList"></ul>
+      </section>
+    </div>
+
+    <div class="col-stack">
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">루틴 순서</span>
+          <span class="card-sub" id="routineTotal">총 10:00</span>
+        </div>
+        <div class="routine-list" id="routineList"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">나의 기록</span>
+          <span class="card-sub" id="recordSummary">이번 주 0회 · 이번 달 0회</span>
+        </div>
+        <div class="streak-row">
+          <div class="streak-big">
+            <span class="streak-num" id="streakBig">0</span>
+            <span class="streak-unit">일 연속</span>
+          </div>
+          <div class="streak-note" id="streakNote">오늘 아직 기록이 없어요<br>잠깐이면 충분해요</div>
+        </div>
+        <div class="cal-14" id="cal14"></div>
+        <div style="font-size:12px;color:var(--text-muted);">루틴을 끝까지 마치거나, 날짜 칸을 눌러 직접 기록할 수 있어요.</div>
+        <div class="quick-done-row">
+          <button class="quick-btn" id="quickDoneBtn" type="button">✓ 오늘 완료 체크</button>
+          <div class="mood-row">
+            <button class="mood-chip" data-mood="가벼움" type="button">🍃 가벼움</button>
+            <button class="mood-chip" data-mood="시원함" type="button">💧 시원함</button>
+            <button class="mood-chip" data-mood="개운함" type="button">✨ 개운함</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head" style="margin-bottom:10px;">
+          <span class="card-title">알아두면 좋아요</span>
+        </div>
+        <ul class="know-list">
+          <li><span>💆‍♂️</span><span>척추 뼈 중앙을 직접 누르지 말고 <b>척추 양옆 근육</b>만 부드럽게 풀어주세요.</span></li>
+          <li><span>💆‍♂️</span><span>통증이 찌릿하거나 허리 쪽으로 당기면 즉시 강도를 절반으로 낮춰 주세요.</span></li>
+          <li><span>💆‍♂️</span><span>손이 닿지 않는 날개뼈 안쪽은 <b>테니스공·마사지볼을 벽에 대고</b> 기대어 굴리면 훨씬 편해요.</span></li>
+          <li><span>💆‍♂️</span><span>샤워 직후나 따뜻한 찜질 후에 하면 근육이 2배 빨리 풀려요.</span></li>
+          <li><span>💆‍♂️</span><span>하루 종일 운전·모니터를 본 날은 3분 틈새 케어만 해도 두통·어깨 결림이 줄어요.</span></li>
+        </ul>
+        <div class="disclaimer">통증이나 기존 디스크·염증이 있는 부위는 피하세요 · 의학적 조언이 아닙니다.</div>
+      </section>
+
+      <section class="card">
+        <div class="card-head" style="margin-bottom:12px;">
+          <span class="card-title">가이드 영상 출처</span>
+          <span class="card-sub">유튜브 원본</span>
+        </div>
+        <ul class="src-list">
+          <li>
+            <img class="src-thumb" src="https://i.ytimg.com/vi/ZEnJ4UpEpyQ/mqdefault.jpg" alt="" loading="lazy">
+            <div class="src-info">
+              <a href="https://www.youtube.com/watch?v=ZEnJ4UpEpyQ" target="_blank" rel="noopener">자기전 10분 목 스트레칭, 매일 밤 꼭 해주세요.</a>
+              <span>피지컬갤러리 · 21:06 · 준비 / 후두하근 / 흉쇄유돌근</span>
+            </div>
+          </li>
+          <li>
+            <img class="src-thumb" src="https://i.ytimg.com/vi/ZO0PA5mEbYQ/mqdefault.jpg" alt="" loading="lazy">
+            <div class="src-info">
+              <a href="https://www.youtube.com/watch?v=ZO0PA5mEbYQ" target="_blank" rel="noopener">목·등이 뻐근할 때 땅콩볼 사용법｜마사지볼 셀프 마사지</a>
+              <span>물리치료사.PT재석 · 10:33 · 승모근 / 견갑거근 / 능형근</span>
+            </div>
+          </li>
+          <li>
+            <img class="src-thumb" src="https://i.ytimg.com/vi/Int_Xh7Vya0/mqdefault.jpg" alt="" loading="lazy">
+            <div class="src-info">
+              <a href="https://www.youtube.com/watch?v=Int_Xh7Vya0" target="_blank" rel="noopener">목, 어깨 통증 완화에 좋은 폼롤러 상체 마사지 | 라운드숄더 교정</a>
+              <span>돕요가DOPEYOGA · 19:00 · 가슴 열기 / 암서클 / 림프마사지</span>
+            </div>
+          </li>
+        </ul>
+        <div class="disclaimer">영상은 각 채널의 공개 영상을 유튜브 기본 플레이어로 재생합니다. 모든 안내와 판단은 원본 영상을 기준으로 해주세요.</div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="player-bar">
+  <button class="ctrl-btn ctrl-sm" id="prevBtn" type="button" aria-label="이전 단계">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+  </button>
+  <button class="ctrl-btn ctrl-play" id="playBtn" type="button" aria-label="재생 또는 일시정지">
+    <svg id="playIcon" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+  </button>
+  <button class="ctrl-btn ctrl-sm" id="nextBtn" type="button" aria-label="다음 단계">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+  </button>
+</div>
+
+<script>
+(function() {
+  const STEPS_DB = {
+    prep: {
+      zone: "준비",
+      title: "호흡 & 어깨 힘 빼기",
+      sub: "크림·오일 바르고 긴장 풀기",
+      tool: "손바닥·마사지 오일",
+      dir: "의자에 앉아 목 좌우로 천천히",
+      body: "의자에 바르게 앉아 어깨를 귀에서 멀어지게 툭 떨어뜨려요. 영상처럼 목을 좌우·대각선으로 부드럽게 5번씩 돌리며 긴장을 풀고, 괄사나 손이 미끄러지도록 뒷목과 승모근에 오일·로션을 발라두세요.",
+      tips: ["코로 4초 들이마시고 입으로 6초 내쉬기", "아프지 않게 돌아가는 범위까지만 천천히", "턱을 살짝 당겨 목 뒤를 길게 펴주기"],
+      swap: false,
+      img: "step-prep.jpg",
+      tag: "준비 · 어깨 풀기",
+      spots: [[137, 193], [305, 175]],
+      breath: [[212, 162, 62]]
+    },
+    suboccipital: {
+      zone: "후두하근",
+      title: "뒤통수 아래 지압",
+      sub: "머리뼈 끝 오목한 부위",
+      tool: "폼롤러 또는 마사지볼",
+      dir: "바닥에 누워 뒤통수 아래 지압",
+      body: "폼롤러나 마사지볼을 바닥에 깔고 뒤통수 뼈가 끝나는 움푹한 곳에 대고 눕습니다. 눈을 감고 목에 힘을 뺀 채 좌우로 12초씩 천천히 돌려주세요(3세트). 눈 피로와 뒷목 뻣뻣함을 잡는 핵심 포인트예요.",
+      tips: ["눈을 감아야 후두하근이 더 잘 풀려요", "아프지 않고 '시원하다' 싶은 정도만 압박", "볼이 없으면 수건을 말아 목 뒤에 받쳐도 돼요"],
+      swap: false,
+      img: "step-neck.jpg",
+      tag: "후두하근",
+      spots: [[157, 137], [195, 135]],
+      loops: [[157, 137, 13], [195, 135, 13]]
+    },
+    neck_side: {
+      zone: "목선",
+      title: "뒷목·목 옆선 쓸어내리기",
+      sub: "귀 뒤 → 목 옆 → 쇄골",
+      tool: "손가락(꼬집기)",
+      dir: "목을 돌려 나온 근육 꼬집고 늘리기",
+      body: "목을 옆으로 최대한 돌리면 사선으로 튀어나오는 근육(흉쇄유돌근)이 있어요. 그 근육을 가볍게 꼬집은 채 목을 사선 방향으로 늘려 8초 유지, 3세트 반복합니다.",
+      tips: ["목 앞쪽 혈관 부위는 피하고 근육만 가볍게", "너무 세게 꼬집으면 오히려 더 뭉쳐요", "절반(30초)마다 오른쪽 → 왼쪽 교대"],
+      swap: true,
+      img: "step-neck.jpg",
+      tag: "목 옆선",
+      paths: ["M150 166 Q142 190 136 210", "M210 164 Q222 188 228 208"]
+    },
+    trap: {
+      zone: "승모근",
+      title: "승모근 뭉침 풀기",
+      sub: "목 뿌리 → 어깨 끝",
+      tool: "땅콩볼·마사지볼",
+      dir: "승모근 힘줄에 볼 대고 눌러 풀기",
+      body: "어깨 위를 손으로 짚어 올라가다 보면 쑥 꺼지는 힘줄 부위가 있어요. 그곳에 땅콩볼을 대고 벽이나 바닥에 기대 체중을 실어 위아래로 천천히 움직입니다. 아픈 곳은 15~20초씩, 짧게 여러 번.",
+      tips: ["숨을 참지 말고 내쉬면서 체중 싣기", "너무 세게·오래 누르면 근육이 더 긴장해요", "절반마다 좌우 번갈아 진행"],
+      swap: true,
+      img: "step-trap.jpg",
+      tag: "승모근",
+      paths: ["M140 108 Q108 152 88 190"],
+      spots: [[100, 150]]
+    },
+    front_shoulder: {
+      zone: "앞어깨",
+      title: "쇄골 아래·앞어깨 열기",
+      sub: "가슴 중앙 → 겨드랑이 앞",
+      tool: "폼롤러",
+      dir: "폼롤러에 기대 가슴 앞쪽 열기",
+      body: "폼롤러를 등 아래(날개뼈 아래)에 가로로 두고 무릎을 세워 눕습니다. 팔을 L자로 바닥에 내려놓고 숨을 내쉴 때마다 가슴 앞쪽 긴장을 풀어주세요. 굽은 어깨의 앞쪽 근육이 길어지는 느낌이 와요.",
+      tips: ["허리가 꺾이지 않게 갈비뼈에 힘 살짝", "목은 바닥에 편하게, 턱은 살짝 당기기", "폼롤러가 없으면 수건을 둥글게 말아 사용"],
+      swap: false,
+      img: "step-collar.jpg",
+      tag: "앞어깨",
+      paths: ["M232 176 Q206 197 181 219"],
+      spots: [[226, 183]]
+    },
+    scapula: {
+      zone: "날개뼈",
+      title: "견갑골(날개뼈) 안쪽 풀기",
+      sub: "척추와 날개뼈 사이 틈새",
+      tool: "땅콩볼·마사지볼",
+      dir: "날개뼈 안쪽 테두리 따라 눌러 풀기",
+      body: "날개뼈 안쪽 위, 목과 어깨를 잇는 견갑거근 자리에 땅콩볼을 대고 눕습니다. 볼을 누른 채 팔을 위아래로 움직여 날개뼈를 움직이면 근육이 수축·이완되며 풀려요.",
+      tips: ["척추 뼈 중앙에는 공이 닿지 않게 주의", "숨을 참지 말고 '후~' 내쉬며 체중 싣기", "절반마다 오른쪽·왼쪽 등 교대"],
+      swap: true,
+      img: "step-scapula.jpg",
+      tag: "날개뼈 안쪽",
+      paths: ["M212 146 Q203 190 207 234"],
+      spots: [[205, 190]]
+    },
+    upper_back: {
+      zone: "등 상부",
+      title: "척추 양옆 쓸어내리기",
+      sub: "목 아래 → 등 중앙",
+      tool: "땅콩볼·마사지볼",
+      dir: "등 안쪽에 볼 대고 누워 풀기",
+      body: "땅콩볼을 등 상부(날개뼈 사이)에 대고 누워 체중을 실어줍니다. 견갑거근과 능형근이 함께 풀리도록 팔을 가볍게 흔들며 5~7초씩 지그시 눌러 주세요.",
+      tips: ["허리 아래쪽까지 무리하게 꺾지 않기", "갈비뼈 위는 누르지 않기", "시원한 지점에서 호흡 2번 유지"],
+      swap: false,
+      img: "step-back.jpg",
+      tag: "등 상부",
+      paths: ["M172 128 Q166 200 172 268", "M242 126 Q248 200 242 266"]
+    },
+    stretch: {
+      zone: "스트레칭",
+      title: "어깨 크게 돌리기 & 등 펴기",
+      sub: "앞→위→뒤로 큰 원 그리기",
+      tool: "맨몸 스트레칭",
+      dir: "팔로 크게 원 그리며 어깨 돌리기",
+      body: "풀어진 근육이 다시 굳지 않게 팔을 앞·위·뒤로 크게 원을 그리며 돌려요(암서클). 어깨가 으쓱 올라가지 않게 하고, 날개뼈가 가운데로 모이는 느낌으로 천천히 5~6바퀴 반복합니다.",
+      tips: ["팔꿈치를 90도로 접어 돌리면 더 시원해요", "허리가 과하게 꺾이지 않게 배에 살짝 힘", "천천히 5~6바퀴 반복"],
+      swap: false,
+      img: "step-stretch.jpg",
+      tag: "어깨 돌리기",
+      paths: ["M258 95 A60 60 0 1 1 314 190"],
+      spots: [[252, 197]]
+    },
+    finish: {
+      zone: "마무리",
+      title: "따뜻한 손바닥 & 수분 보충",
+      sub: "목·어깨 감싸며 마무리",
+      tool: "양손바닥",
+      dir: "목·어깨 쓸어내리며 마무리",
+      body: "양손바닥으로 목덜미부터 어깨, 겨드랑이 쪽으로 천천히 쓸어내리며 림프를 정리해요. 마사지 후 미지근한 물 한 잔을 마시면 노폐물 배출에 도움이 됩니다.",
+      tips: ["잔여 오일은 티슈로 가볍게 정리", "한기는 피하고 따뜻하게 유지하기", "어깨를 크게 돌려 마무리"],
+      swap: false,
+      img: "step-finish.jpg",
+      tag: "마무리",
+      spots: [[205, 160], [280, 155]],
+      breath: [[235, 158, 56]]
+    }
+  };
+
+  /* ── 실제 유튜브 가이드 영상 (검증된 공개 영상) ── */
+  const VIDEOS = {
+    neck10: {
+      id: "ZEnJ4UpEpyQ",
+      title: "자기전 10분 목 스트레칭, 매일 밤 꼭 해주세요.",
+      channel: "피지컬갤러리",
+      len: "21:06"
+    },
+    peanut: {
+      id: "ZO0PA5mEbYQ",
+      title: "목·등이 뻐근할 때 땅콩볼 사용법｜마사지볼 셀프 마사지",
+      channel: "물리치료사.PT재석",
+      len: "10:33"
+    },
+    roller: {
+      id: "Int_Xh7Vya0",
+      title: "목, 어깨 통증 완화에 좋은 폼롤러 상체 마사지",
+      channel: "돕요가DOPEYOGA",
+      len: "19:00"
+    }
+  };
+
+  // 스텝별 영상 + 시작 구간(초) — 영상 설명/자막의 실제 타임스탬프 기준
+  const VIDEO_CUES = {
+    prep:           { vid: "neck10", start: 23,   seg: "목 좌우·대각선으로 돌리기" },
+    suboccipital:   { vid: "neck10", start: 1075, seg: "후두하근 마사지(폼롤러·볼)" },
+    neck_side:      { vid: "neck10", start: 898,  seg: "흉쇄유돌근 마사지·스트레칭" },
+    trap:           { vid: "peanut", start: 62,   seg: "승모근 땅콩볼 마사지" },
+    front_shoulder: { vid: "roller", start: 30,   seg: "가슴 열기(폼롤러)" },
+    scapula:        { vid: "peanut", start: 229,  seg: "견갑거근·날개뼈 안쪽" },
+    upper_back:     { vid: "peanut", start: 357,  seg: "능형근·등 상부" },
+    stretch:        { vid: "roller", start: 485,  seg: "암서클(어깨 크게 돌리기)" },
+    finish:         { vid: "roller", start: 617,  seg: "림프 마사지로 마무리" }
+  };
+
+  const MODES = {
+    quick3: {
+      badge: "⏱️ 틈새 3분 · 목·어깨 풀기",
+      steps: [
+        { key: "suboccipital", sec: 45 },
+        { key: "neck_side", sec: 45 },
+        { key: "trap", sec: 50 },
+        { key: "stretch", sec: 40 }
+      ]
+    },
+    quick5: {
+      badge: "💆‍♂️ 거북목·승모근 5분 케어",
+      steps: [
+        { key: "prep", sec: 30 },
+        { key: "suboccipital", sec: 50 },
+        { key: "neck_side", sec: 50 },
+        { key: "trap", sec: 60 },
+        { key: "scapula", sec: 60 },
+        { key: "stretch", sec: 50 }
+      ]
+    },
+    deep10: {
+      badge: "💆‍♂️ 뭉친 목·어깨·등 정밀 이완",
+      steps: [
+        { key: "prep", sec: 60 },
+        { key: "suboccipital", sec: 60 },
+        { key: "neck_side", sec: 60 },
+        { key: "trap", sec: 90 },
+        { key: "front_shoulder", sec: 60 },
+        { key: "scapula", sec: 90 },
+        { key: "upper_back", sec: 60 },
+        { key: "stretch", sec: 60 },
+        { key: "finish", sec: 60 }
+      ]
+    }
+  };
+
+  const SOUND_MODES = ["voice", "beep", "mute"];
+  const SOUND_LABELS = { voice: "🔊 음성+효과음", beep: "🔔 효과음만", mute: "🔇 무음" };
+
+  let modeKey = localStorage.getItem("back_massage_mode") || "deep10";
+  if (!MODES[modeKey]) modeKey = "deep10";
+  let soundMode = localStorage.getItem("back_massage_sound") || "voice";
+  if (!SOUND_MODES.includes(soundMode)) soundMode = "voice";
+
+  let theme = localStorage.getItem("back_massage_theme");
+  if (!theme) {
+    theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
+  let stepIdx = 0;
+  let remaining = MODES[modeKey].steps[0].sec;
+  let running = false;
+  let timerId = null;
+  let halfNotified = false;
+  let completedSet = new Set();
+
+  const $ = (id) => document.getElementById(id);
+  const CIRC = 2 * Math.PI * 52;
+
+  /* ---------------- 유튜브 플레이어 ---------------- */
+  let ytPlayer = null;
+  let ytPlayerVideo = null;
+  let ytMuted = true;
+
+  function ytClock(sec) {
+    return `${Math.floor(sec / 60)}:${pad2(sec % 60)}`;
+  }
+
+  function cueForStep() {
+    const step = currentSteps()[stepIdx];
+    const cue = VIDEO_CUES[step.key] || VIDEO_CUES.prep;
+    return { video: VIDEOS[cue.vid], start: cue.start, seg: cue.seg };
+  }
+
+  function showVideoCover(mode) {
+    const cover = $("videoCover");
+    if (!cover) return;
+    if (mode === "hide") { cover.classList.add("hide"); return; }
+    cover.classList.remove("hide");
+    if (mode === "error") {
+      cover.innerHTML = '<span class="warn">이 영상은 여기서 재생할 수 없어요</span><span>위의 “유튜브 앱에서 크게 보기”를 눌러 주세요</span>';
+    }
+  }
+
+  function ensureYtApi(cb) {
+    if (window.__ytReady && window.YT && window.YT.Player) { cb(); return; }
+    window.__ytHooks = window.__ytHooks || [];
+    if (!window.__ytHooks.length) {
+      window.__ytHooks.push(function () {
+        const p = window.__ytPending;
+        window.__ytPending = null;
+        if (p) applyVideo(p.video, p.start, p.autoplay);
+      });
+    }
+    if (!window.__ytTimeout) {
+      window.__ytTimeout = setTimeout(function () {
+        if (!ytPlayer) showVideoCover("error");
+      }, 9000);
+    }
+  }
+
+  function createPlayer(video, start, autoplay) {
+    try {
+      ytPlayer = new window.YT.Player("ytPlayer", {
+        videoId: video.id,
+        playerVars: {
+          start: start,
+          rel: 0,
+          playsinline: 1,
+          modestbranding: 1,
+          iv_load_policy: 3
+        },
+        events: {
+          onReady: function (e) {
+            ytPlayerVideo = video.id;
+            try { e.target.mute(); } catch (err) {}
+            if (autoplay) { try { e.target.playVideo(); } catch (err) {} }
+            showVideoCover("hide");
+          },
+          onError: function () { showVideoCover("error"); }
+        }
+      });
+    } catch (err) {
+      showVideoCover("error");
+    }
+  }
+
+  function applyVideo(video, start, autoplay) {
+    if (!ytPlayer) { createPlayer(video, start, autoplay); return; }
+    try {
+      if (ytPlayerVideo === video.id) {
+        ytPlayer.seekTo(start, true);
+        if (autoplay) ytPlayer.playVideo(); else ytPlayer.pauseVideo();
+      } else {
+        ytPlayerVideo = video.id;
+        if (autoplay) ytPlayer.loadVideoById({ videoId: video.id, startSeconds: start });
+        else ytPlayer.cueVideoById({ videoId: video.id, startSeconds: start });
+      }
+      if (ytMuted) ytPlayer.mute();
+    } catch (err) {}
+  }
+
+  function syncVideoForStep() {
+    const cue = cueForStep();
+    $("vidChannel").textContent = cue.video.channel;
+    $("vidTitle").textContent = cue.video.title;
+    $("vidSeg").innerHTML = `이 구간부터 <b>${ytClock(cue.start)}</b> · ${cue.seg}`;
+    $("ytOpen").href = `https://www.youtube.com/watch?v=${cue.video.id}&t=${cue.start}s`;
+    window.__ytPending = { video: cue.video, start: cue.start, autoplay: running };
+    ensureYtApi(function () { applyVideo(cue.video, cue.start, running); });
+  }
+
+  function setVideoPlaying(on) {
+    if (!ytPlayer) return;
+    try { on ? ytPlayer.playVideo() : ytPlayer.pauseVideo(); } catch (err) {}
+  }
+
+  function pad2(n) { return String(n).padStart(2, "0"); }
+  function fmtTime(sec) { return `${Math.floor(sec / 60)}:${pad2(sec % 60)}`; }
+  function fmtKor(sec) {
+    const m = Math.floor(sec / 60), s = sec % 60;
+    if (m && s) return `${m}분 ${s}초`;
+    return m ? `${m}분` : `${s}초`;
+  }
+  function dateKey(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
+  function todayKey() { return dateKey(new Date()); }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", theme);
+    $("themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+  }
+  function applySoundLabel() {
+    const btn = $("soundBtn");
+    btn.textContent = SOUND_LABELS[soundMode];
+    btn.classList.toggle("muted", soundMode === "mute");
+  }
+  function playBeep(freq = 660, dur = 0.14) {
+    if (soundMode === "mute") return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      const ctx = new AC();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + dur);
+    } catch (e) {}
+  }
+  function speak(text) {
+    if (!ytMuted) return;
+    if (soundMode !== "voice" || !("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ko-KR";
+      u.rate = 0.98;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function currentSteps() { return MODES[modeKey].steps; }
+  function currentStep() {
+    const s = currentSteps()[stepIdx];
+    return { ...STEPS_DB[s.key], sec: s.sec };
+  }
+
+  let stageKey = "";
+
+  function buildOverlay(cur) {
+    const dur = cur.motion || 3.6;
+    let out = '<defs><marker id="ovArrow" viewBox="0 0 10 10" refX="7.4" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path class="ov-arrow" d="M0.6 0.6 L9.4 5 L0.6 9.4 Z"/></marker></defs>';
+    (cur.paths || []).forEach((d, i) => {
+      out += `<path class="ov-flow-glow" d="${d}"/>`;
+      out += `<path class="ov-flow" d="${d}" marker-end="url(#ovArrow)" style="animation-delay:${(i * 0.22).toFixed(2)}s"/>`;
+      out += `<circle class="ov-glide" r="6.5" style="animation-delay:${(i * 0.3).toFixed(2)}s">` +
+        `<animateMotion dur="${dur}s" begin="${(i * 0.22).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle>`;
+    });
+    (cur.loops || []).forEach(([x, y, r], i) => {
+      out += `<circle class="ov-loop" cx="${x}" cy="${y}" r="${r || 14}" style="animation-delay:${(i * 0.5).toFixed(2)}s"/>`;
+    });
+    (cur.breath || []).forEach(([x, y, r]) => {
+      out += `<circle class="ov-breath" cx="${x}" cy="${y}" r="${r}"/>`;
+      out += `<circle class="ov-breath d2" cx="${x}" cy="${y}" r="${r}"/>`;
+    });
+    (cur.spots || []).forEach(([x, y]) => {
+      out += `<g transform="translate(${x} ${y})">` +
+        '<circle class="ov-ring" r="9"/><circle class="ov-ring d2" r="9"/><circle class="ov-core" r="4.2"/></g>';
+    });
+    return out;
+  }
+
+  function onStageLoaded() {
+    const img = $("stageImg");
+    img.classList.add("loaded");
+    img.classList.remove("kb");
+    void img.offsetWidth;
+    img.classList.add("kb");
+  }
+
+  function paintStage(cur) {
+    const img = $("stageImg");
+    if (img.dataset.src !== cur.img) {
+      img.dataset.src = cur.img;
+      img.classList.remove("loaded", "kb");
+      img.src = cur.img;
+      if (img.complete && img.naturalWidth > 0) onStageLoaded();
+    }
+    $("stageOverlay").innerHTML = buildOverlay(cur);
+    $("stageTag").textContent = cur.tag || cur.zone;
+  }
+
+  function renderModes() {
+    document.querySelectorAll(".mode-card").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.mode === modeKey);
+    });
+    $("topBadge").textContent = MODES[modeKey].badge;
+    const totalSec = currentSteps().reduce((a, b) => a + b.sec, 0);
+    $("routineTotal").textContent = `총 ${fmtTime(totalSec)}`;
+  }
+
+  function renderStep() {
+    const steps = currentSteps();
+    const cur = currentStep();
+    $("stepKicker").textContent = `${cur.zone} · ${stepIdx + 1}/${steps.length}`;
+    $("curTitle").textContent = cur.title;
+    $("curSub").textContent = cur.sub;
+    $("curDur").textContent = fmtKor(cur.sec);
+    $("ringTime").textContent = fmtTime(remaining);
+    $("ringLabel").textContent = running ? "진행 중" : (remaining === cur.sec ? cur.zone : "일시정지");
+
+    const ratio = cur.sec > 0 ? remaining / cur.sec : 0;
+    $("ringProg").style.strokeDasharray = CIRC.toFixed(2);
+    $("ringProg").style.strokeDashoffset = (CIRC * (1 - ratio)).toFixed(2);
+
+    const sa = $("sideAlert");
+    if (cur.swap) {
+      sa.style.display = "inline-flex";
+      if (remaining > cur.sec / 2) {
+        sa.classList.remove("swap");
+        sa.textContent = `👉 오른쪽 진행 중 (${fmtTime(remaining - Math.floor(cur.sec / 2))} 후 반대쪽)`;
+      } else {
+        sa.classList.add("swap");
+        sa.textContent = "👈 왼쪽으로 교대!";
+      }
+    } else {
+      sa.style.display = "none";
+    }
+
+    const segBar = $("segBar");
+    segBar.innerHTML = "";
+    steps.forEach((_, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "seg-item" + (idx === stepIdx ? " active" : (completedSet.has(idx) || idx < stepIdx ? " done" : ""));
+      b.addEventListener("click", () => jumpStep(idx));
+      segBar.appendChild(b);
+    });
+
+    const stepKeyNow = currentSteps()[stepIdx].key;
+    if (stageKey !== stepKeyNow) {
+      stageKey = stepKeyNow;
+      paintStage(cur);
+      syncVideoForStep();
+    }
+    $("toolName").textContent = cur.tool;
+    $("dirPill").textContent = `➔ ${cur.dir}`;
+    $("guideBody").textContent = cur.body;
+    $("tipList").innerHTML = cur.tips.map(t => `<li>${t}</li>`).join("");
+
+    const list = $("routineList");
+    list.innerHTML = "";
+    steps.forEach((s, idx) => {
+      const info = STEPS_DB[s.key];
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = "routine-item" + (idx === stepIdx ? " active" : (completedSet.has(idx) ? " done" : ""));
+      item.innerHTML = `
+        <div class="step-num">${completedSet.has(idx) && idx !== stepIdx ? "✓" : idx + 1}</div>
+        <div class="routine-info">
+          <div class="routine-name">${info.title}</div>
+          <div class="routine-sub">${info.sub}</div>
+        </div>
+        <div class="routine-time">${fmtTime(s.sec)}</div>
+      `;
+      item.addEventListener("click", () => jumpStep(idx));
+      list.appendChild(item);
+    });
+
+    $("playIcon").innerHTML = running
+      ? '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'
+      : '<path d="M8 5v14l11-7z"/>';
+  }
+
+  function jumpStep(idx) {
+    const steps = currentSteps();
+    if (idx < 0 || idx >= steps.length) return;
+    stepIdx = idx;
+    remaining = steps[stepIdx].sec;
+    halfNotified = false;
+    $("doneBanner").classList.remove("show");
+    renderStep();
+    if (running) speak(`${currentStep().title}. ${currentStep().sub}`);
+  }
+
+  function finishRoutine() {
+    running = false;
+    clearInterval(timerId);
+    timerId = null;
+    setVideoPlaying(false);
+    completedSet.add(stepIdx);
+    localStorage.setItem(`back_massage_log_${todayKey()}`, "1");
+    playBeep(880, 0.25);
+    speak("목과 어깨, 등 마사지 루틴을 모두 마쳤어요. 수고하셨습니다.");
+    $("doneBanner").classList.add("show");
+    renderStep();
+    renderRecords();
+  }
+
+  function tick() {
+    if (!running) return;
+    const cur = currentStep();
+    if (remaining > 0) {
+      remaining -= 1;
+      if (cur.swap && !halfNotified && remaining === Math.floor(cur.sec / 2)) {
+        halfNotified = true;
+        playBeep(740, 0.18);
+        speak("반대쪽으로 바꿔 주세요.");
+      }
+      if (remaining > 0 && remaining <= 3) playBeep(520, 0.08);
+      renderStep();
+      if (remaining === 0) {
+        completedSet.add(stepIdx);
+        const steps = currentSteps();
+        if (stepIdx < steps.length - 1) {
+          stepIdx += 1;
+          remaining = steps[stepIdx].sec;
+          halfNotified = false;
+          playBeep(780, 0.16);
+          speak(`다음은 ${currentStep().title}. ${currentStep().sub}`);
+          renderStep();
+        } else {
+          finishRoutine();
+        }
+      }
+    }
+  }
+
+  function togglePlay() {
+    running = !running;
+    if (running) {
+      $("doneBanner").classList.remove("show");
+      playBeep(660, 0.12);
+      if (remaining === currentStep().sec) speak(`${currentStep().title}. ${currentStep().sub}`);
+      clearInterval(timerId);
+      timerId = setInterval(tick, 1000);
+    } else {
+      clearInterval(timerId);
+      timerId = null;
+    }
+    setVideoPlaying(running);
+    renderStep();
+  }
+
+  function resetAll() {
+    running = false;
+    clearInterval(timerId);
+    timerId = null;
+    setVideoPlaying(false);
+    stepIdx = 0;
+    remaining = currentSteps()[0].sec;
+    halfNotified = false;
+    completedSet.clear();
+    $("doneBanner").classList.remove("show");
+    renderStep();
+  }
+
+  function getLogs() {
+    const set = new Set();
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith("back_massage_log_") && localStorage.getItem(k) === "1") {
+        set.add(k.replace("back_massage_log_", ""));
+      }
+    }
+    return set;
+  }
+
+  function renderRecords() {
+    const logs = getLogs();
+    const tKey = todayKey();
+    const isTodayDone = logs.has(tKey);
+
+    let streak = 0;
+    const d = new Date();
+    if (!isTodayDone) d.setDate(d.getDate() - 1);
+    while (logs.has(dateKey(d))) { streak += 1; d.setDate(d.getDate() - 1); }
+
+    const now = new Date();
+    const dayOfWeek = (now.getDay() + 6) % 7;
+    const weekStart = new Date(now);
+    weekStart.setDate(now.getDate() - dayOfWeek);
+    weekStart.setHours(0, 0, 0, 0);
+    const monthPrefix = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-`;
+
+    let weekCount = 0, monthCount = 0;
+    logs.forEach(ds => {
+      if (ds.startsWith(monthPrefix)) monthCount += 1;
+      const p = ds.split("-").map(Number);
+      if (new Date(p[0], p[1] - 1, p[2]) >= weekStart) weekCount += 1;
+    });
+
+    $("todayChip").classList.toggle("done", isTodayDone);
+    $("todayChipText").textContent = isTodayDone ? "오늘 완료했어요" : "오늘은 아직이에요";
+    $("streakChip").textContent = `연속 ${streak}일`;
+    $("totalChip").textContent = `누적 ${logs.size}회`;
+    $("streakBig").textContent = streak;
+    $("recordSummary").textContent = `이번 주 ${weekCount}회 · 이번 달 ${monthCount}회`;
+    $("streakNote").innerHTML = isTodayDone
+      ? "오늘 루틴을 마쳤어요!<br>목·어깨가 한결 가벼워졌길 바라요"
+      : `오늘 아직 기록이 없어요<br>${fmtKor(currentSteps().reduce((a, b) => a + b.sec, 0))}이면 충분해요`;
+
+    $("quickDoneBtn").textContent = isTodayDone ? "✓ 오늘 완료됨 (취소)" : "✓ 오늘 완료 체크";
+
+    const dowNames = ["일", "월", "화", "수", "목", "금", "토"];
+    const cal = $("cal14");
+    cal.innerHTML = "";
+    for (let i = 13; i >= 0; i--) {
+      const cd = new Date();
+      cd.setDate(cd.getDate() - i);
+      const dk = dateKey(cd);
+      const checked = logs.has(dk);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cal-day" + (i === 0 ? " today" : "") + (checked ? " checked" : "");
+      btn.innerHTML = `<span class="cal-dow">${dowNames[cd.getDay()]}</span><div class="cal-box">${checked ? "✓" : ""}</div>`;
+      btn.addEventListener("click", () => {
+        if (localStorage.getItem(`back_massage_log_${dk}`) === "1") {
+          localStorage.removeItem(`back_massage_log_${dk}`);
+        } else {
+          localStorage.setItem(`back_massage_log_${dk}`, "1");
+        }
+        renderRecords();
+      });
+      cal.appendChild(btn);
+    }
+
+    const savedMood = localStorage.getItem(`back_massage_mood_${tKey}`) || "";
+    document.querySelectorAll(".mood-chip").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.mood === savedMood);
+    });
+  }
+
+  document.querySelectorAll(".mode-card").forEach(btn => {
+    btn.addEventListener("click", () => {
+      modeKey = btn.dataset.mode;
+      localStorage.setItem("back_massage_mode", modeKey);
+      resetAll();
+      renderModes();
+      renderRecords();
+    });
+  });
+
+  $("soundBtn").addEventListener("click", () => {
+    const idx = (SOUND_MODES.indexOf(soundMode) + 1) % SOUND_MODES.length;
+    soundMode = SOUND_MODES[idx];
+    localStorage.setItem("back_massage_sound", soundMode);
+    applySoundLabel();
+    if (soundMode !== "mute") playBeep(660, 0.1);
+  });
+
+  $("themeBtn").addEventListener("click", () => {
+    theme = theme === "dark" ? "light" : "dark";
+    localStorage.setItem("back_massage_theme", theme);
+    applyTheme();
+  });
+
+  $("playBtn").addEventListener("click", togglePlay);
+  $("resetBtn").addEventListener("click", resetAll);
+  $("prevBtn").addEventListener("click", () => jumpStep(stepIdx - 1));
+  $("nextBtn").addEventListener("click", () => jumpStep(stepIdx + 1));
+
+  $("quickDoneBtn").addEventListener("click", () => {
+    const dk = todayKey();
+    if (localStorage.getItem(`back_massage_log_${dk}`) === "1") {
+      localStorage.removeItem(`back_massage_log_${dk}`);
+    } else {
+      localStorage.setItem(`back_massage_log_${dk}`, "1");
+      playBeep(880, 0.2);
+    }
+    renderRecords();
+  });
+
+  document.querySelectorAll(".mood-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const dk = todayKey();
+      const m = btn.dataset.mood;
+      if (localStorage.getItem(`back_massage_mood_${dk}`) === m) {
+        localStorage.removeItem(`back_massage_mood_${dk}`);
+      } else {
+        localStorage.setItem(`back_massage_mood_${dk}`, m);
+      }
+      renderRecords();
+    });
+  });
+
+  $("stageImg").addEventListener("load", onStageLoaded);
+  Object.keys(STEPS_DB).forEach(k => { const p = new Image(); p.src = STEPS_DB[k].img; });
+
+  document.querySelectorAll(".guide-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".guide-tab").forEach(b => {
+        const on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      $("panelVideo").classList.toggle("active", btn.dataset.panel === "video");
+      $("panelPhoto").classList.toggle("active", btn.dataset.panel === "photo");
+      if (btn.dataset.panel === "photo") setVideoPlaying(false);
+      else if (running) setVideoPlaying(true);
+    });
+  });
+
+  $("vidSoundBtn").addEventListener("click", function () {
+    ytMuted = !ytMuted;
+    if (ytPlayer) {
+      try {
+        if (ytMuted) {
+          ytPlayer.mute();
+        } else {
+          ytPlayer.unMute();
+          ytPlayer.setVolume(65);
+        }
+      } catch (err) {}
+    }
+    this.textContent = ytMuted ? "🔇 영상 소리 끔" : "🔊 영상 소리 켬";
+    if (!ytMuted) { try { window.speechSynthesis.cancel(); } catch (err) {} }
+  });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+
+  applyTheme();
+  applySoundLabel();
+  renderModes();
+  renderStep();
+  renderRecords();
+})();
+</script>
+</body>
+</html>
