@@ -1,5 +1,5 @@
-/* 정무경의 가상 사무실 — 오프라인 껍데기 캐시 */
-var CACHE = "mk-office-v2";
+/* 정무경의 가상 사무실 v2 — 오프라인 껍데기 캐시 */
+var CACHE = "mkoffice-v2-20261228";
 var ASSETS = [
   "./",
   "./index.html",
@@ -7,7 +7,9 @@ var ASSETS = [
   "./app.js",
   "./data.json",
   "./data-fallback.js",
-  "./office.svg",
+  "./extras.json",
+  "./revenue.json",
+  "./office-v2.webp",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png"

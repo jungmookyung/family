@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "updated": "2026-12-28",
+  "teams": [
+    { "id": "ceo", "name": "대표실", "emoji": "🏛️", "color": "#2F4257", "soft": "#E7EBF1" },
+    { "id": "sales", "name": "상담실", "emoji": "🛡️", "color": "#4C6B8A", "soft": "#E4EBF2" },
+    { "id": "studio", "name": "홍보실", "emoji": "🎬", "color": "#C9785B", "soft": "#F6E4DC" },
+    { "id": "finance", "name": "회계실", "emoji": "💰", "color": "#C39A4A", "soft": "#F6EDD8" },
+    { "id": "ai", "name": "AI 사단", "emoji": "🤖", "color": "#5E8C61", "soft": "#E4EDE0" },
+    { "id": "wellness", "name": "복지", "emoji": "💆", "color": "#C7848F", "soft": "#F4E4E7" }
+  ],
+  "tasks": [
+    {
+      "id": "rv-ceo-01",
+      "team": "ceo",
+      "title": "이번 주 팀별 수익화 과제 1건씩 점검 & 우선순위 확정",
+      "goal": "오늘부터 팀장들에게 수익화 과제 던지기 — 주 1회 점검",
+      "status": "doing",
+      "amount": "",
+      "link": ""
+    },
+    {
+      "id": "rv-sales-01",
+      "team": "sales",
+      "title": "주력 건강보험 1매 요약 제안서로 상담 연결(행동 숫자 기록)",
+      "goal": "1매 요약 → 카톡 문구 → 상담 연결 수 기록",
+      "status": "doing",
+      "amount": "",
+      "link": ""
+    },
+    {
+      "id": "rv-sales-02",
+      "team": "sales",
+      "title": "기존 고객 갱신·보장 점검 안내 문구 정리",
+      "goal": "만기 고객에게 보낼 점검 안내 문구 초안 만들기",
+      "status": "todo",
+      "amount": "",
+      "link": ""
+    },
+    {
+      "id": "rv-studio-01",
+      "team": "studio",
+      "title": "Dearro 리틀리 스토어 겨울방학 플래너 노출·전환 점검",
+      "goal": "스토어 노출 문구·가격·전환 흐름 확인",
+      "status": "doing",
+      "amount": "",
+      "link": "https://litt.ly/dearro"
+    },
+    {
+      "id": "rv-studio-02",
+      "team": "studio",
+      "title": "유튜브 쇼츠 시리즈 업로드 일정 확정 & 테스트",
+      "goal": "주간 업로드 리듬 정하고 반응 테스트",
+      "status": "todo",
+      "amount": "",
+      "link": ""
+    },
+    {
+      "id": "rv-studio-03",
+      "team": "studio",
+      "title": "네이버 블로그 재개·애드포스트 주제 정리",
+      "goal": "보험·생활 정보 주제 카테고리 정리",
+      "status": "todo",
+      "amount": "",
+      "link": ""
+    },
+    {
+      "id": "rv-fin-01",
+      "team": "finance",
+      "title": "무료응모·카드 캐시백·숨은돈 점검 루틴으로 고정비 절감",
+      "goal": "매주 점검 루틴 유지 · 절감 메모 기록",
+      "status": "doing",
+      "amount": "",
+      "link": ""
+    },
+    {
+      "id": "rv-fin-02",
+      "team": "finance",
+      "title": "AI·콘텐츠 구독료 ROI 점검(유지/조정)",
+      "goal": "월 구독료 목록 만들고 유지·조정 결정",
+      "status": "todo",
+      "amount": "",
+      "link": ""
+    },
+    {
+      "id": "rv-ai-01",
+      "team": "ai",
+      "title": "아침 브리핑·영업 카드 자동화로 매일 30분 절약",
+      "goal": "매일 반복 업무를 자동화로 줄이기",
+      "status": "done",
+      "amount": "",
+      "link": ""
+    },
+    {
+      "id": "rv-ai-02",
+      "team": "ai",
+      "title": "업무용 미니앱/디지털 도구 수익화 아이디어 1건 기획",
+      "goal": "작게 만들어 팔 수 있는 도구 하나 정하기",
+      "status": "todo",
+      "amount": "",
+      "link": ""
+    }
+  ]
+}
